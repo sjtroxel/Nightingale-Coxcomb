@@ -20,8 +20,9 @@ import { DifferenceRow, REACH, SCALE, ScoreAxis, ScoreHeads, ScoreRow } from "..
 import { Notice } from "../parts/Notice";
 import { SETUPS } from "../read/results";
 import type { Interval, Primary, Results, Scored, ScoredId, SetupId, Share, Time } from "../read/results";
-import { ABOUT, FIND_LINK } from "../routes";
-import { longDate } from "../words";
+import type { TestRecord } from "../read/record";
+import { ABOUT, FIND_LINK, METHODS } from "../routes";
+import { inWords, longDate } from "../words";
 import type { Say } from "../words";
 
 const FILES = [
@@ -52,10 +53,6 @@ function sizes({ low, high }: Interval): { low: string; high: string } {
   return { low: formatPoints(near), high: formatPoints(far) };
 }
 
-const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-/** A small count as a word, inside a sentence. */
-const inWords = (count: number) => SMALL[count] ?? formatCount(count);
-
 const signed = (value: number) =>
   (value > 0 && formatPoints(value) !== "0.0" ? "+" : "") + formatPoints(value);
 
@@ -64,9 +61,11 @@ interface ResultsPageProps {
   /** The words of this page. */
   tell: Say;
   results: Results;
+  /** How many of the patients are children. */
+  young: TestRecord["children"];
 }
 
-export function ResultsPage({ say, tell, results }: ResultsPageProps) {
+export function ResultsPage({ say, tell, results, young }: ResultsPageProps) {
   const { scored, n, floor } = results;
   const [haiku, base, fine] = [scored["claude-haiku-5-5"], scored["open-base"], scored["open-fine-tuned"]];
   const [p1, p2, p3] = results.primaries as [Primary, Primary, Primary];
@@ -135,6 +134,12 @@ export function ResultsPage({ say, tell, results }: ResultsPageProps) {
       <h1>{tell("title")}</h1>
       <p className="opening">{tell("opening", { n: formatCount(n) })}</p>
       <p className="measure" data-says="R1">
+        {tell("childhood", {
+          children: inWords(young.patients, true),
+          patients: formatCount(results.patients),
+        })}
+      </p>
+      <p className="measure">
         {tell("back")} <a href={ABOUT}>{tell("back-made")}</a>
       </p>
       <p className="measure">
@@ -381,6 +386,11 @@ export function ResultsPage({ say, tell, results }: ResultsPageProps) {
       <section aria-labelledby="sources">
         <h2 id="sources">{tell("sources")}</h2>
         <p className="measure">{tell("sources-line")}</p>
+        <p className="measure">
+          <a className="big-link" href={METHODS}>
+            {tell("source-methods")}
+          </a>
+        </p>
         <ul className="ways">
           {FILES.map(([key, file]) => (
             <li key={key}>

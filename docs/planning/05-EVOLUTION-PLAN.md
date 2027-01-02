@@ -127,17 +127,19 @@ Five interfaces carry the structure. Each exists in the skeleton with the simple
 
 ```python
 class Backend(Protocol):
-    name: str                         # "anthropic-batch", "anthropic", "ollama"
+    name: str  # "anthropic-batch", "anthropic", "ollama"
+
     def complete(self, request: Request) -> RawResponse: ...
+
 
 @dataclass
 class RawResponse:
-    request_id: str                   # results are matched by ID, never by order (02 §2.3)
-    raw_text: str                     # exactly what came back, kept forever
-    usage: Usage                      # input, output and thinking tokens as billed or reported
-    timing: Timing                    # seconds, and load time separately for local models
-    provenance: Provenance            # model ID, version or quantization, context size, effort,
-                                      # prompt hash, backend version, date
+    request_id: str  # results are matched by ID, never by order (02 §2.3)
+    raw_text: str  # exactly what came back, kept forever
+    usage: Usage  # input, output and thinking tokens as billed or reported
+    timing: Timing  # seconds, and load time separately for local models
+    provenance: Provenance  # model ID, version or quantization, context size, effort,
+    # prompt hash, backend version, date
 ```
 
 Adding an arm, a teacher or a new open model is a config line or a new implementation, never a change to the run

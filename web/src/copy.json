@@ -1896,18 +1896,18 @@
         {
           "key": "description",
           "voice": "own",
-          "text": "How five AI setups did on a test about adults' case descriptions."
+          "text": "How five AI setups did on a test about written descriptions of patients."
         },
         {
           "key": "opening",
           "voice": "own",
-          "text": "Five AI setups took the same test: {n} judgments, each asking whether one written description of an adult patient fits one rule of a clinical trial. Three physicians had already settled the answer to each. This page shows how often each setup gave the same answer, what that cost, and where it went wrong.",
+          "text": "Five AI setups took the same test: {n} judgments, each asking whether one written description of a patient fits one rule of a clinical trial. Three physicians, who had been shown GPT-4's answers, had already settled the answer to each. This page shows how often each setup gave the same answer, what that cost, and where it went wrong.",
           "slots": ["n"]
         },
         {
           "key": "back",
           "voice": "own",
-          "text": "It was a test on adults' case descriptions, never on a child's records, and it says nothing about how good the plain words on this site are."
+          "text": "None of the descriptions is anyone's medical record, and the test says nothing about how good the plain words on this site are."
         },
         {
           "key": "back-made",
@@ -1972,12 +1972,12 @@
         {
           "key": "about-open-fine-tuned",
           "voice": "own",
-          "text": "Qwen3.5-4B, trained further for this task"
+          "text": "the same model, trained further for this task"
         },
         {
           "key": "about-open-base",
           "voice": "own",
-          "text": "Qwen3.5-4B, on a laptop"
+          "text": "Qwen3.5-4B, cut down to fit a laptop"
         },
         {
           "key": "scores",
@@ -2021,7 +2021,7 @@
         {
           "key": "key-dot",
           "voice": "own",
-          "text": "The dot is the share of the {n} judgments on which a setup gave the physicians' answer. The line through it is its interval, the range the true share probably sits in, which is wide because {n} judgments from {patients} patients are not many.",
+          "text": "The dot is the share of the {n} judgments on which a setup gave the physicians' answer. The line through it is its interval: how far that share could move if the {patients} patients had been others like them. It is wide because {patients} patients are not many.",
           "slots": ["n", "patients"]
         },
         {
@@ -2304,7 +2304,7 @@
         {
           "key": "cost-laptop",
           "voice": "own",
-          "text": "The free model ran on one laptop, with an {device} graphics card, and the electricity isn't counted. Training it cost {usd} once, for rented graphics cards. A batch's time is for all its calls together, so it can't be compared with the laptop's.",
+          "text": "The free model ran on one laptop, with an {device} graphics card, and the electricity isn't counted. Training it further cost {usd} once, for rented graphics cards, and that includes running its teacher. A batch's time is for all its calls together, so it can't be compared with the laptop's.",
           "slots": ["device", "usd"]
         },
         {
@@ -2375,7 +2375,7 @@
         {
           "key": "sources-line",
           "voice": "own",
-          "text": "Every reply the setups gave is public, and so is the code that scores them. A check scores them again each time the project changes, and must get exactly these figures."
+          "text": "Every reply the setups gave is public, and so is the code that scores them. A check scores the saved replies again each time the project changes, and must get exactly these figures. Asking the models again is another matter: the Claude models would not give the same replies twice."
         },
         {
           "key": "source-results",
@@ -2396,16 +2396,968 @@
           "key": "source-spec",
           "voice": "own",
           "text": "What was fixed beforehand"
+        },
+        {
+          "key": "source-methods",
+          "voice": "own",
+          "text": "How the test was run"
+        },
+        {
+          "key": "childhood",
+          "voice": "own",
+          "text": "This site is about childhood cancer, and this test is not. It was used because physicians had already answered every question in it, and we had no such test for children with cancer. {children} of its {patients} patients are children, and none of their descriptions mentions cancer. So these scores show how five AI setups did on one test of reading the rules of clinical trials. How well any of them does it for a child with cancer has not been measured, here or by this project anywhere else.",
+          "slots": ["children", "patients"]
         }
       ]
     },
     "methods": {
       "entries": [
         {
+          "key": "title",
+          "voice": "own",
+          "text": "How the test was run"
+        },
+        {
+          "key": "description",
+          "voice": "own",
+          "text": "How five AI setups were tested on written descriptions of patients, and every limit of it."
+        },
+        {
+          "key": "opening",
+          "voice": "own",
+          "text": "This page is for a reader who wants to check the test of five AI setups, or to run it again. It says how the test was made and scored, what changed along the way, and what the scores can't show."
+        },
+        {
+          "key": "childhood",
+          "voice": "own",
+          "text": "This site is about childhood cancer, and this test is not. It was used because physicians had already answered every question in it, and we had no such test for children with cancer. {children} of its {patients} patients are children, and none of their descriptions mentions cancer. So these scores show how five AI setups did on one test of reading the rules of clinical trials. How well any of them does it for a child with cancer has not been measured, here or by this project anywhere else.",
+          "slots": ["children", "patients"]
+        },
+        {
+          "key": "back",
+          "voice": "own",
+          "text": "Nothing here is about the plain words on this site, which were made and checked in other ways."
+        },
+        {
+          "key": "back-results",
+          "voice": "own",
+          "text": "What the test found"
+        },
+        {
+          "key": "first",
+          "voice": "own",
+          "text": "Two things to know first"
+        },
+        {
+          "key": "saw",
+          "voice": "own",
+          "text": "The physicians had GPT-4's answers in front of them"
+        },
+        {
+          "key": "saw-key",
+          "voice": "own",
+          "text": "The answers that every setup is scored against come from a study at the National Institutes of Health (NIH), which tested GPT-4 on the rules of clinical trials. Its physicians were shown GPT-4's answers, and graded the reasons it gave, before they wrote down their own. Where a physician had no strong view, GPT-4's answer may have stood. That would raise GPT-4's score, and nobody can tell from the data by how much."
+        },
+        {
+          "key": "saw-five",
+          "voice": "own",
+          "text": "The physicians saw none of the five setups tested here, so comparing the five with each other is fairer than comparing any of them with GPT-4. It may still not be quite fair, since a setup that tends to answer the way GPT-4 does would be helped too."
+        },
+        {
+          "key": "seen",
+          "voice": "own",
+          "text": "The models may have seen the test before"
+        },
+        {
+          "key": "seen-check",
+          "voice": "own",
+          "text": "The descriptions of the patients have been public since {patients} and the physicians' answers since {answers}, so any of the models may have read them in training. One check cost nothing. The free model was given the first half of {probed} descriptions and asked to go on, and what it wrote was held against the real second half. It repeated {run} or more words in a row in {repeats} of the {probed}.",
+          "slots": ["patients", "answers", "probed", "run", "repeats"]
+        },
+        {
+          "key": "seen-little",
+          "voice": "own",
+          "text": "That proves little, because a model can have read something without repeating it, and because only the free model was asked. Even a hit would have shown that it knew the descriptions, and not that it knew the answers."
+        },
+        {
+          "key": "test",
+          "voice": "own",
+          "text": "The test"
+        },
+        {
+          "key": "test-what",
+          "voice": "own",
+          "text": "The test is NIH's TrialGPT benchmark. It has {patients} written descriptions of patients, which make {pairs} pairs of a patient and a trial, and it asks about each pair's rules one at a time. That comes to {rows} judgments. Three physicians answered every one; where at least two agreed, theirs is the answer, and where all three differed they talked until they agreed.",
+          "slots": ["patients", "pairs", "rows"]
+        },
+        {
+          "key": "test-patients",
+          "voice": "own",
+          "text": "NIH calls the patients synthetic, so these are not anyone's medical records. Each description is {shortest} to {longest} sentences long, which is far shorter and tidier than a real record. {children} of the {patients} patients are children, from {months} months to {years} years old, and {judgments} of the {n} judgments scored here are about them. None of their descriptions mentions cancer. The children were not scored apart, because that was not planned before the results were known.",
+          "slots": ["shortest", "longest", "children", "patients", "months", "years", "judgments", "n"]
+        },
+        {
+          "key": "test-answers",
+          "voice": "own",
+          "text": "A rule about who the trial is looking for has four possible answers, and so does a rule about who it can't take:"
+        },
+        {
+          "key": "list-inclusion",
+          "voice": "own",
+          "text": "Who the trial is looking for:"
+        },
+        {
+          "key": "list-exclusion",
+          "voice": "own",
+          "text": "Who the trial can't take:"
+        },
+        {
+          "key": "test-floor",
+          "voice": "own",
+          "text": "Two of these are far more common than the rest. A script that answers \"not enough information\" to every rule of the first kind and \"not excluded\" to every rule of the second is right on {count} of {of}: {share} ({level} interval {low} to {high}). A setup's score means little until it is set beside that.",
+          "slots": ["count", "of", "share", "level", "low", "high"],
+          "allow": [
+            {
+              "term": "excluded",
+              "reason": "the name of two of NIH's answers"
+            }
+          ]
+        },
+        {
+          "key": "test-split",
+          "voice": "own",
+          "text": "The models and their settings were chosen with {trec} other patients, from a set called TREC 2021, and the fifth setup was trained on answers about that set. No patient is in both sets. Four trials are, which the rules allowed: {shared} of the {calls} requests that the training data was made from are about a trial that is also in the test, with another patient. No model was shown one of the test's own patients until the rules were locked. Before that, their descriptions had gone only to Anthropic's token counter, which gives back a number and no answer.",
+          "slots": ["trec", "shared", "calls"]
+        },
+        {
+          "key": "test-reasons",
+          "voice": "own",
+          "text": "Each setup also gave a reason for every answer. Nobody has graded those, so the scores say nothing about whether the reasons are any good."
+        },
+        {
+          "key": "test-arm",
+          "voice": "own",
+          "text": "The project's files call each setup an arm, which in a clinical trial means a group of patients given the same treatment. On this page they are setups.",
+          "allow": [
+            {
+              "term": "arm",
+              "reason": "this page defines the word, and uses it nowhere else"
+            }
+          ]
+        },
+        {
+          "key": "test-built",
+          "voice": "own",
+          "text": "Much of this was made with Claude, and three of the five setups are Claude models. Claude Code, Anthropic's programming tool, wrote the project's code and drafted this page; the person who runs the project decided what to measure and how, and approved the words. Three things limit how far that could tilt the scores: the rules were locked before any setup was scored, another company's model reviewed them first, and every reply is public, so anyone can score them again. None of that is an independent audit. No statistician, physician or other person outside the project has checked this work."
+        },
+        {
+          "key": "counted",
+          "voice": "own",
+          "text": "Which judgments count"
+        },
+        {
+          "key": "counted-what",
+          "voice": "own",
+          "text": "Of the {rows} judgments, {n} are scored, and they are the same {n} for every setup and for GPT-4. The other {out} were left out because no answer of a setup could fairly be held against the physicians':",
+          "slots": ["rows", "n", "out"]
+        },
+        {
+          "key": "out-no-rule",
+          "voice": "own",
+          "text": "{count} have no rule to judge: its text is missing, or is the one word \"none\".",
+          "slots": ["count"]
+        },
+        {
+          "key": "out-shared",
+          "voice": "own",
+          "text": "{count} share a numbered rule with another judgment. A setup gives one answer to a rule, and it can't stand for two.",
+          "slots": ["count"]
+        },
+        {
+          "key": "out-spans",
+          "voice": "own",
+          "text": "{count} are about a heading and the rules under it together, which a setup answers one by one.",
+          "slots": ["count"]
+        },
+        {
+          "key": "out-not-found",
+          "voice": "own",
+          "text": "{count} are about words that are in none of the trial's numbered rules of that kind.",
+          "slots": ["count"]
+        },
+        {
+          "key": "counted-who",
+          "voice": "own",
+          "text": "Which ones to leave out was settled without the physicians' answers in view. The rules for it were written first. Claude then went through the rows, and the person who runs the project decided the {overruled} where Claude's reading differed from what those rules proposed.",
+          "slots": ["overruled"]
+        },
+        {
+          "key": "counted-easier",
+          "voice": "own",
+          "text": "Leaving them out made the test a little easier. All but two of them were taken out by one review, and GPT-4 had been right on {right} of those {removed}, which is less often than on the rest, so its own score went up by about half a point. No setup had been scored by then.",
+          "slots": ["right", "removed"]
+        },
+        {
+          "key": "counted-units",
+          "voice": "own",
+          "text": "On {units} rows, the physicians judged a piece of one of NIH's numbered rules and not the whole of it. The likeliest reason is that the tool they worked with cut up the text in another way, but that can't be checked. Every setup was shown the rules as NIH's own code numbers them, so where the piece was the only part judged, its answer to the whole rule was held against the physicians' answer to the piece. {scored} of the scored judgments are like that; the other {dropped} rows are among those left out.",
+          "slots": ["units", "scored", "dropped"]
+        },
+        {
+          "key": "counted-notes",
+          "voice": "own",
+          "text": "The sentences of each description carry the numbers they have in the physicians' file. Numbering them again with NIH's method gave the same result for all {same} descriptions where it could be tried. The last one is missing from the file that would be needed.",
+          "slots": ["same"]
+        },
+        {
+          "key": "setups",
+          "voice": "own",
+          "text": "The five setups"
+        },
+        {
+          "key": "setups-line",
+          "voice": "own",
+          "text": "These are the names the models were asked for by, with the settings that differ. A name that starts with nc is a copy made in this project. Everything else that was sent is under \"How a request is built\"."
+        },
+        {
+          "key": "name-teacher",
+          "voice": "own",
+          "text": "The teacher model"
+        },
+        {
+          "key": "col-setup",
+          "voice": "own",
+          "text": "Setup"
+        },
+        {
+          "key": "col-model",
+          "voice": "own",
+          "text": "Model"
+        },
+        {
+          "key": "col-where",
+          "voice": "own",
+          "text": "Where it ran"
+        },
+        {
+          "key": "col-thinking",
+          "voice": "own",
+          "text": "Thinking"
+        },
+        {
+          "key": "col-cap",
+          "voice": "own",
+          "text": "Longest reply, in tokens"
+        },
+        {
+          "key": "where-claude",
+          "voice": "own",
+          "text": "Anthropic, in batches"
+        },
+        {
+          "key": "where-laptop",
+          "voice": "own",
+          "text": "one laptop"
+        },
+        {
+          "key": "where-rented",
+          "voice": "own",
+          "text": "a rented graphics card"
+        },
+        {
+          "key": "thinking-on",
+          "voice": "own",
+          "text": "effort \"{effort}\"",
+          "slots": ["effort"]
+        },
+        {
+          "key": "thinking-off",
+          "voice": "own",
+          "text": "off"
+        },
+        {
+          "key": "setups-claude",
+          "voice": "own",
+          "text": "The effort and the longest reply were set by rules written before a small trial run. All three Claude models had the same effort, which doesn't mean that they thought equally hard: Haiku spent {haiku} tokens on thinking in an average call, Opus {opus} and Sonnet {sonnet}. (A token is a piece of a word.) They were sent no setting for chance, so Anthropic's own applied, and asking them again would give somewhat different answers. None of them could pass a request on to another model. Anthropic gives these three no dated version, so their names are as exact as a reader can be.",
+          "slots": ["haiku", "opus", "sonnet"]
+        },
+        {
+          "key": "setups-free",
+          "voice": "own",
+          "text": "The free model is Qwen3.5-4B, which anyone can download. It was picked from three by a rule written before they were tried, and it ran with its thinking turned off. On a few trial calls, a typical answer took about {with} seconds with thinking and about {without} seconds without it, and with it one call ran out of room. Its teacher answered without thinking too, so the trained copy never learned to think, and turning it on for the other copy alone would have spoiled the comparison.",
+          "slots": ["with", "without"]
+        },
+        {
+          "key": "setups-copy",
+          "voice": "own",
+          "text": "Both copies of the free model were made from its publisher's own files in the same way, and then quantized, which means that each of a model's numbers is stored less exactly, here in about {bits} bits, so that the whole fits on a laptop's graphics card. That changes how a model answers. The copy made here and the ready-made one in Ollama's library gave the same answer on {same} of {both} rules. So the free model's score belongs to this copy of it, and another copy could score differently.",
+          "slots": ["bits", "same", "both"]
+        },
+        {
+          "key": "train",
+          "voice": "own",
+          "text": "How the fifth setup was trained"
+        },
+        {
+          "key": "train-how",
+          "voice": "own",
+          "text": "The fifth setup is the free model trained further on the answers of a larger free model, Qwen3.5-27B, its teacher. The teacher answered {calls} requests about the other set of patients, and {kept} of its answers were used. Of the rest, {unreadable} could not be read, {cut} were cut off, and {gap} came from a request that held a Greek question mark. It looks like a semicolon, and the training software reads it as one while Ollama doesn't, so the model would have been trained on something other than what it is later shown.",
+          "slots": ["calls", "kept", "unreadable", "cut", "gap"]
+        },
+        {
+          "key": "train-once",
+          "voice": "own",
+          "text": "The training went over those answers {epochs} times. After each pass the model was tried on {held} answers about {patients} patients it was never trained on; the copy from pass {chosen} did best, and was the one kept. The rules allowed three attempts with different settings, and only the first was made. The kept copy took the test once.",
+          "slots": ["epochs", "held", "patients", "chosen"]
+        },
+        {
+          "key": "train-claude",
+          "voice": "own",
+          "text": "No answer from a Claude model is in the training data. What the training added to the model is public, and so are the answers it learned from."
+        },
+        {
+          "key": "train-release",
+          "voice": "own",
+          "text": "The fifth setup's files"
+        },
+        {
+          "key": "train-rule",
+          "voice": "own",
+          "text": "One decision did rest on the test: whether to train at all. A teacher that does no better than its student has nothing to teach it, so a rule written beforehand said that the teacher had to take the test first, and score above the free model by more than chance would explain, with the whole {level} interval of the difference above zero. The teacher got {countA} of {of} right and the free model {countB}, a difference of {points} points ({level} interval {low} to {high}), so the training went ahead.",
+          "slots": ["level", "countA", "of", "countB", "points", "low", "high"]
+        },
+        {
+          "key": "request",
+          "voice": "own",
+          "text": "How a request is built"
+        },
+        {
+          "key": "request-what",
+          "voice": "own",
+          "text": "Each pair of a patient and a trial makes two requests, one for each of the trial's lists of rules. That is {calls} requests, with {rules} rules in them. They hold more rules than there are judgments, because a setup is shown a trial's whole list and the physicians' file doesn't have an answer for every rule in it. The instructions are NIH's own, word for word. These steps make every request, and these are the files they need:",
+          "slots": ["calls", "rules"]
+        },
+        {
+          "key": "file-answers",
+          "voice": "own",
+          "text": "The physicians' file"
+        },
+        {
+          "key": "file-trials",
+          "voice": "own",
+          "text": "The trials' file"
+        },
+        {
+          "key": "file-extract",
+          "voice": "own",
+          "text": "The extract, for three trials the trials' file lacks"
+        },
+        {
+          "key": "file-prompts",
+          "voice": "own",
+          "text": "The four prompt files"
+        },
+        {
+          "key": "step-note",
+          "voice": "own",
+          "text": "Take the patient's description from {note}, in any of that patient's rows of the physicians' file, and use it exactly as it stands. Its sentences are already numbered from zero. The last one, about consent, is there already too, so the prompt file that holds it isn't needed.",
+          "slots": ["note"]
+        },
+        {
+          "key": "step-trial",
+          "voice": "own",
+          "text": "Find the trial by its number, {number}, in the trials' file. Each patient has up to three groups of trials there, named {groups}; look through all of that patient's groups. If the trial isn't in them, take it from any other patient who has it, because the entries are the same. If nobody has it, take its {record} from the extract. Of the {calls} requests, {own} use the patient's own entry, {others} another patient's and {extract} the extract.",
+          "slots": ["number", "groups", "record", "calls", "own", "others", "extract"]
+        },
+        {
+          "key": "step-rules",
+          "voice": "own",
+          "text": "Take the rules from {inclusion} for the first list, or from {exclusion} for the second. Cut the text wherever two line breaks stand together, and trim the blank space from both ends of each piece. Leave out any piece that holds the words {wordsA} or {wordsB}, in capitals or not, and any piece shorter than {least} characters. Number the rest from zero, in order.",
+          "slots": ["inclusion", "exclusion", "wordsA", "wordsB", "least"]
+        },
+        {
+          "key": "step-write",
+          "voice": "own",
+          "text": "Write the trial out by joining these in order, where {break} is a line break and the names outside the quotation marks are fields of the trial's entry. The fifth line has {headA} or {headB}, by the list. A list with no rule left is sent all the same, and there are {empty} of those.",
+          "slots": ["break", "headA", "headB", "empty"]
+        },
+        {
+          "key": "step-messages",
+          "voice": "own",
+          "text": "The system message is {systemA} or {systemB}, by the list. The user message is {user}, with the description in place of {slotA} and the trial in place of {slotB}. Each file ends with one line break that is not part of the message.",
+          "slots": ["systemA", "systemB", "user", "slotA", "slotB"]
+        },
+        {
+          "key": "step-body",
+          "voice": "own",
+          "text": "Put the two messages into the body of a request, with the model's name from the table above. These are whole: nothing was sent beside what they hold."
+        },
+        {
+          "key": "body-claude",
+          "voice": "own",
+          "text": "To a Claude model"
+        },
+        {
+          "key": "body-local",
+          "voice": "own",
+          "text": "To a local model, the teacher included, through Ollama"
+        },
+        {
+          "key": "step-hash",
+          "voice": "own",
+          "text": "Each saved request has a checksum beside it. To get the same one, write the body as JSON with its keys in alphabetical order, no spaces or line breaks between them and every character as itself, in UTF-8. Write the numbers as they are above, so {zero} stays {zero} and {point} stays {point}. Then take the SHA-256.",
+          "slots": ["zero", "point"]
+        },
+        {
+          "key": "scoring",
+          "voice": "own",
+          "text": "How an answer is scored"
+        },
+        {
+          "key": "scoring-read",
+          "voice": "own",
+          "text": "A reply has to hold a JSON object with an entry for each rule, under its number: the reason, the sentences it rests on and the answer. Words around the object are ignored, and if there are several such objects, the one that starts last counts. Nothing in a reply is repaired."
+        },
+        {
+          "key": "scoring-right",
+          "voice": "own",
+          "text": "An answer is right if it is the same as the physicians', apart from capitals and spaces. No other wording is taken for it."
+        },
+        {
+          "key": "scoring-wrong",
+          "voice": "own",
+          "text": "Everything else is wrong, and is also counted by what went wrong: no object could be read, a rule was skipped, or the answer was not one of the four for its kind of rule. A reply that reached the longest length allowed loses every rule in it, even those it had already answered. So would a refusal or a missing reply, but there were none."
+        },
+        {
+          "key": "scoring-strict",
+          "voice": "own",
+          "text": "One rule is strict on purpose. If an object holds a number that none of the rules has, every answer in it is lost, because it is no longer certain which rule each was meant for."
+        },
+        {
+          "key": "scoring-tables",
+          "voice": "own",
+          "text": "How often each answer was given where each was expected, for every setup, is with the results' data. So are the scores with the unusable replies left out."
+        },
+        {
+          "key": "scoring-data",
+          "voice": "own",
+          "text": "The results' data"
+        },
+        {
+          "key": "scoring-once",
+          "voice": "own",
+          "text": "No request was ever sent again because of what came back. To ask until a reply can be read would be to choose the answer."
+        },
+        {
+          "key": "intervals",
+          "voice": "own",
+          "text": "Intervals and comparisons"
+        },
+        {
+          "key": "intervals-how",
+          "voice": "own",
+          "text": "A patient brings between {fewest} and {most} judgments, and a model that misreads a patient tends to get several of them wrong together. So the intervals come from drawing patients again, and not judgments. {patients} patients are drawn at random from the {patients}, some of them more than once, and the score is worked out on those; this is done {redraws} times, and a {level} interval is the range that the middle {level} of the scores fall in. The draws start from a fixed number, {seed}, so anyone gets the same ones. Two setups with the same score can have different intervals, because they were right about different patients.",
+          "slots": ["fewest", "most", "patients", "redraws", "level", "seed"]
+        },
+        {
+          "key": "intervals-few",
+          "voice": "own",
+          "text": "This way of making an interval works less well when there are few patients, and {patients} is few. The wider intervals, of {wide}, may hold the true value a little less often than they claim.",
+          "slots": ["patients", "wide"]
+        },
+        {
+          "key": "compare-rule",
+          "voice": "own",
+          "text": "Three comparisons were fixed before any result was known, and the results page gives each of them a place of its own. Each sets two setups side by side on the same judgments and the same draws. Three chances to be fooled are more than one, so each has a {wide} interval, which keeps the chance of any false alarm near {alarm}. If the interval leaves out zero, the two setups are called distinguishable on this benchmark. If it doesn't, they are called not distinguishable, which would not have meant that they are equal. Any other pair of scores only describes what happened.",
+          "slots": ["wide", "alarm"]
+        },
+        {
+          "key": "compare-small",
+          "voice": "own",
+          "text": "How small a difference can this test see? The guess before the runs was {guess} points, and it supposed that two setups would part ways on {before} of the judgments. The more often two setups part ways, the larger a difference has to be before it stands out from chance. They parted on {one}, {two} and {three}, which puts the answer at {oneSmall} points for the first comparison, {twoSmall} for the second and {threeSmall} for the third. The differences found in the second and the third, {twoFound} and {threeFound} points, are smaller than that. A new test of the same size would be expected to miss differences like those more than {miss} of the time.",
+          "slots": [
+            "guess",
+            "before",
+            "one",
+            "two",
+            "three",
+            "oneSmall",
+            "twoSmall",
+            "threeSmall",
+            "twoFound",
+            "threeFound",
+            "miss"
+          ]
+        },
+        {
+          "key": "fixed",
+          "voice": "own",
+          "text": "What was fixed before, and what changed after"
+        },
+        {
+          "key": "fixed-lock",
+          "voice": "own",
+          "text": "On {day}, before any setup was scored, the rules of the test were locked: {files} files, among them the prompt, the test set, the settings, and the code that builds the requests and scores the replies. Their checksums are in one file, whose own checksum, {hash}, is saved with every reply. The lock has a public tag, and a copy in Software Heritage's archive, which nobody on this project can change.",
+          "slots": ["day", "files", "hash"]
+        },
+        {
+          "key": "fixed-tag",
+          "voice": "own",
+          "text": "The locked version"
+        },
+        {
+          "key": "fixed-archive",
+          "voice": "own",
+          "text": "The copy in the archive"
+        },
+        {
+          "key": "fixed-rules",
+          "voice": "own",
+          "text": "The rules as locked"
+        },
+        {
+          "key": "fixed-review",
+          "voice": "own",
+          "text": "The day before, a model from another company, Google's Gemini 4 Carbon, reviewed the rules and made {findings} findings. Claude checked each one against the files, and the person who runs the project decided what to do about it. Eight led to a change in what the rules say, one was turned down, and no setting changed.",
+          "slots": ["findings"]
+        },
+        {
+          "key": "fixed-after",
+          "voice": "own",
+          "text": "From then on, every change to how a run is sent, saved or scored went into a log, with its effect on the runs. The log has {count} entries:",
+          "slots": ["count"]
+        },
+        {
+          "key": "log-1",
+          "voice": "own",
+          "text": "The log is a file of its own. The rules had a place for it at their end, but adding to them would have broken the lock."
+        },
+        {
+          "key": "log-2",
+          "voice": "own",
+          "text": "The code that gathers the scored parts into the results was not part of the lock. It was written afterwards, and locked on its own before any official reply."
+        },
+        {
+          "key": "log-3",
+          "voice": "own",
+          "text": "What the spread of Haiku's five runs means was defined before they ran."
+        },
+        {
+          "key": "log-4",
+          "voice": "own",
+          "text": "A reply from a model other than the one asked would count as no reply, and would not be asked for again. It never happened."
+        },
+        {
+          "key": "log-5",
+          "voice": "own",
+          "text": "This entry changes nothing. It records how the runs kept to the three before it."
+        },
+        {
+          "key": "log-6",
+          "voice": "own",
+          "text": "The plan for training the fifth setup left some choices open. They were fixed in three locked steps, the first of them before the teacher answered anything."
+        },
+        {
+          "key": "log-7",
+          "voice": "own",
+          "text": "The training script turned out to hold the model's frozen numbers in eight bits, where the plan said sixteen. That was corrected before the training."
+        },
+        {
+          "key": "log-8",
+          "voice": "own",
+          "text": "The code of the second entry learned to score the teacher and the fifth setup, and was locked again before the teacher took the test."
+        },
+        {
+          "key": "log-9",
+          "voice": "own",
+          "text": "The {gap} answers to requests with a Greek question mark were taken out of the training data.",
+          "slots": ["gap"]
+        },
+        {
+          "key": "fixed-effect",
+          "voice": "own",
+          "text": "None of this touched the replies or the scores of the first four setups. The seventh entry and the ninth changed how the fifth was trained, before it was."
+        },
+        {
+          "key": "fixed-log",
+          "voice": "own",
+          "text": "The log"
+        },
+        {
+          "key": "runs",
+          "voice": "own",
+          "text": "Every run"
+        },
+        {
+          "key": "runs-line",
+          "voice": "own",
+          "text": "These are all the official runs that were started. None was stopped, begun again or thrown away, and every request got a reply."
+        },
+        {
+          "key": "name-probe",
+          "voice": "own",
+          "text": "Free model, the check of its memory"
+        },
+        {
+          "key": "name-again",
+          "voice": "own",
+          "text": "{name}, run {number}",
+          "slots": ["name", "number"]
+        },
+        {
+          "key": "col-run",
+          "voice": "own",
+          "text": "Run"
+        },
+        {
+          "key": "col-day",
+          "voice": "own",
+          "text": "Day"
+        },
+        {
+          "key": "col-requests",
+          "voice": "own",
+          "text": "Requests"
+        },
+        {
+          "key": "col-replies",
+          "voice": "own",
+          "text": "Replies"
+        },
+        {
+          "key": "runs-other",
+          "voice": "own",
+          "text": "Before and between them came {trial} trial runs and rehearsals, and {training} runs for the fifth setup's training, all with other patients. Their replies are public as well, and no score on this site comes from them.",
+          "slots": ["trial", "training"]
+        },
+        {
+          "key": "runs-haiku",
+          "voice": "own",
+          "text": "Haiku ran five times, to see how far its score moves with nothing changed. The comparisons use its first run, as decided beforehand. Nobody knows how far the others would move, since each of them ran once."
+        },
+        {
+          "key": "runs-opus",
+          "voice": "own",
+          "text": "Opus ran as two batches of {half}. Before a run is sent, the project's own check adds up the most it could cost, and for Opus in one piece that was more than the account held. The split was decided before any reply had come back.",
+          "slots": ["half"]
+        },
+        {
+          "key": "runs-clean",
+          "voice": "own",
+          "text": "Every saved reply has a field named {field}, and on all those from Claude it says {value}. It means that there were new files in the project's folder when the reply was saved, and it is always so when a batch is collected. Nothing relies on that field. What ties a reply to the locked files is their checksum, which is saved with it.",
+          "slots": ["field", "value"]
+        },
+        {
+          "key": "runs-models",
+          "voice": "own",
+          "text": "These are the scores of the models named here, on the days they ran. Newer models have come out since, and the test says nothing about them."
+        },
+        {
+          "key": "check",
+          "voice": "own",
+          "text": "Check it yourself"
+        },
+        {
+          "key": "check-chain",
+          "voice": "own",
+          "text": "The project's code checks itself from one end to the other, each time it changes, at no cost:"
+        },
+        {
+          "key": "check-testset",
+          "voice": "own",
+          "text": "NIH's files make the test set, byte for byte."
+        },
+        {
+          "key": "check-requests",
+          "voice": "own",
+          "text": "The test set and the locked settings make all {requests} requests of the official runs, byte for byte. The {probe} of the memory check are another kind, and the next check covers them.",
+          "slots": ["requests", "probe"]
+        },
+        {
+          "key": "check-results",
+          "voice": "own",
+          "text": "The saved replies make the results, byte for byte."
+        },
+        {
+          "key": "check-lock",
+          "voice": "own",
+          "text": "The {files} locked files are as they were on the day of the lock.",
+          "slots": ["files"]
+        },
+        {
+          "key": "check-steps",
+          "voice": "own",
+          "text": "The steps under \"How a request is built\" were tried as well, by a short script that follows them and uses none of the project's code. It made the same {requests} requests.",
+          "slots": ["requests"]
+        },
+        {
+          "key": "check-again",
+          "voice": "own",
+          "text": "So scoring the saved replies again must give exactly the same figures. Asking the Claude models again can't, because every answer is a new draw. Across Haiku's five runs, all five were right or all five were wrong on {agree} of the {n} judgments, and on the rest they were split.",
+          "slots": ["agree", "n"]
+        },
+        {
+          "key": "check-local",
+          "voice": "own",
+          "text": "The two local setups can be rebuilt. A script in the project makes the free model from its publisher's files, and the fifth setup's files hold what the training added to it. Both ran on one Windows laptop with an {device} graphics card, in Ollama {version}. They always take the likeliest next word, so running them again should give almost the same replies. On another graphics card, or in another version of Ollama, they may differ.",
+          "slots": ["device", "version"]
+        },
+        {
+          "key": "request-example",
+          "voice": "own",
+          "text": "One request, whole"
+        },
+        {
+          "key": "check-script",
+          "voice": "own",
+          "text": "The script that makes the free model"
+        },
+        {
+          "key": "check-rebuild",
+          "voice": "own",
+          "text": "The script that follows the steps"
+        },
+        {
+          "key": "check-replies",
+          "voice": "own",
+          "text": "Every request and reply"
+        },
+        {
+          "key": "check-code",
+          "voice": "own",
+          "text": "The code that scores them"
+        },
+        {
+          "key": "money",
+          "voice": "own",
+          "text": "The money"
+        },
+        {
+          "key": "money-line",
+          "voice": "own",
+          "text": "The project set itself a limit of {limit} for paid AI models and rented graphics cards, for the test and this site together. By {day} it had spent {total}:",
+          "slots": ["limit", "day", "total"]
+        },
+        {
+          "key": "col-what",
+          "voice": "own",
+          "text": "What for"
+        },
+        {
+          "key": "col-spent",
+          "voice": "own",
+          "text": "Spent"
+        },
+        {
+          "key": "line-0",
+          "voice": "own",
+          "text": "An outside review of the plan, by another company's model"
+        },
+        {
+          "key": "line-1",
+          "voice": "own",
+          "text": "Trial runs before the test"
+        },
+        {
+          "key": "line-2",
+          "voice": "own",
+          "text": "The Claude models' official runs"
+        },
+        {
+          "key": "line-4",
+          "voice": "own",
+          "text": "Rented graphics cards, for the teacher and the training"
+        },
+        {
+          "key": "line-5",
+          "voice": "own",
+          "text": "Trying out the prompts for the stories' plain words"
+        },
+        {
+          "key": "line-6",
+          "voice": "own",
+          "text": "The plain words beside the stories"
+        },
+        {
+          "key": "line-7",
+          "voice": "own",
+          "text": "Outside reviews of the test's rules and of the stories' plain words"
+        },
+        {
+          "key": "line-8",
+          "voice": "own",
+          "text": "The plain words in the search"
+        },
+        {
+          "key": "line-9",
+          "voice": "own",
+          "text": "The box for your own situation, built and tested"
+        },
+        {
+          "key": "money-over",
+          "voice": "own",
+          "text": "Two of these cost more than was first set aside: the plain words beside the stories, which had {stories}, and those in the search, which had {search}. The difference came from parts that had cost less.",
+          "slots": ["stories", "search"]
+        },
+        {
+          "key": "money-not",
+          "voice": "own",
+          "text": "The limit and the total leave out the Claude subscription the project was built with, the laptop and its electricity."
+        },
+        {
+          "key": "limits",
+          "voice": "own",
+          "text": "Every limit, together"
+        },
+        {
+          "key": "limits-line",
+          "voice": "own",
+          "text": "Each of these is explained further up."
+        },
+        {
+          "key": "limit-children",
+          "voice": "own",
+          "text": "The test is not about childhood cancer. Few of its patients are children, and none of the children's descriptions mentions cancer."
+        },
+        {
+          "key": "limit-saw",
+          "voice": "own",
+          "text": "The physicians gave their answers with GPT-4's in front of them."
+        },
+        {
+          "key": "limit-seen",
+          "voice": "own",
+          "text": "Any of the models may have seen the test before."
+        },
+        {
+          "key": "limit-short",
+          "voice": "own",
+          "text": "The test is one task, on short written descriptions. Real medical records are longer and messier."
+        },
+        {
+          "key": "limit-audit",
+          "voice": "own",
+          "text": "Nobody outside the project has audited it."
+        },
+        {
+          "key": "limit-shared",
+          "voice": "own",
+          "text": "A few of the test's trials, though none of its patients, are also in the fifth setup's training data."
+        },
+        {
+          "key": "limit-reasons",
+          "voice": "own",
+          "text": "Nobody has graded the reasons the setups gave."
+        },
+        {
+          "key": "limit-claude",
+          "voice": "own",
+          "text": "Much of the project was made with Claude, and three of the five setups are Claude models."
+        },
+        {
+          "key": "limit-out",
+          "voice": "own",
+          "text": "Some judgments were left out, and those that remain are a little easier."
+        },
+        {
+          "key": "limit-thinking",
+          "voice": "own",
+          "text": "The setups didn't think equally hard, and the free ones didn't think at all."
+        },
+        {
+          "key": "limit-copy",
+          "voice": "own",
+          "text": "The free model's score belongs to one cut-down copy of it."
+        },
+        {
+          "key": "limit-training",
+          "voice": "own",
+          "text": "The fifth setup was trained once, with one group of settings."
+        },
+        {
+          "key": "limit-strict",
+          "voice": "own",
+          "text": "A reply in the wrong form loses its answers, even if they were right."
+        },
+        {
+          "key": "limit-wide",
+          "voice": "own",
+          "text": "There are few patients, so the intervals are wide and a small difference can go unseen."
+        },
+        {
+          "key": "limit-runs",
+          "voice": "own",
+          "text": "Only Haiku was run more than once."
+        },
+        {
+          "key": "limit-models",
+          "voice": "own",
+          "text": "The scores are for the models named, and newer ones have come out since."
+        },
+        {
+          "key": "sources",
+          "voice": "own",
+          "text": "Sources"
+        },
+        {
+          "key": "sources-paper",
+          "voice": "own",
+          "text": "The test, its instructions and the physicians' answers are NIH's, and NIH has placed them in the public domain. It asks for this paper to be cited:"
+        },
+        {
+          "key": "sources-patients",
+          "voice": "own",
+          "text": "The patients come from two older sets, the first for the test and the second for everything before it. NIH asks for these papers to be cited:"
+        },
+        {
+          "key": "sources-trials",
+          "voice": "own",
+          "text": "The trials' text was written by the people who run each trial, and comes from ClinicalTrials.gov, a service of the National Library of Medicine. NIH packaged it with the test."
+        },
+        {
+          "key": "sources-qwen",
+          "voice": "own",
+          "text": "The free model and its teacher are Qwen's, under the Apache License 2.0."
+        },
+        {
+          "key": "sources-none",
+          "voice": "own",
+          "text": "None of them has checked or endorsed this project."
+        },
+        {
+          "key": "sources-terms",
+          "voice": "own",
+          "text": "Every source, with its terms"
+        },
+        {
           "key": "citation",
           "voice": "quoted",
           "source": "docs/DATA-LICENSES.md, the TrialGPT paper, copied from NCBI's TrialGPT README at 1b3242c",
           "text": "Qiao Jin, Zifeng Wang, Charalampos S. Floudas, Fangyuan Chen, Changlin Gong, Dara Bracken-Clarke, Elisabetta Xue, Yifan Yang, Jimeng Sun, Zhiyong Lu. Matching patients to clinical trials with large language models. Nature Communications 15, 9074 (2024)."
+        },
+        {
+          "key": "cited-sigir-1",
+          "voice": "quoted",
+          "source": "docs/DATA-LICENSES.md, copied from NCBI's TrialGPT README at 1b3242c",
+          "text": "Bevan Koopman, Guido Zuccon. A test collection for matching patients to clinical trials. Proceedings of the 39th International ACM SIGIR Conference on Research and Development in Information Retrieval, 669-672 (2016)."
+        },
+        {
+          "key": "cited-sigir-2",
+          "voice": "quoted",
+          "source": "docs/DATA-LICENSES.md, copied from NCBI's TrialGPT README at 1b3242c",
+          "text": "Kirk Roberts, Matthew S. Simpson, Ellen M. Voorhees, William R. Hersh. Overview of the TREC 2015 Clinical Decision Support Track. Proceedings of the Twenty-Fourth Text REtrieval Conference (TREC 2015) (2015)."
+        },
+        {
+          "key": "cited-sigir-3",
+          "voice": "quoted",
+          "source": "docs/DATA-LICENSES.md, copied from NCBI's TrialGPT README at 1b3242c",
+          "text": "Matthew S. Simpson, Ellen M. Voorhees, William R. Hersh. Overview of the TREC 2014 Clinical Decision Support Track. Proceedings of the Twenty-Third Text REtrieval Conference (TREC 2014) (2014)."
+        },
+        {
+          "key": "cited-trec",
+          "voice": "quoted",
+          "source": "docs/DATA-LICENSES.md, copied from NCBI's TrialGPT README at 1b3242c",
+          "text": "Kirk Roberts, Dina Demner-Fushman, Ellen M. Voorhees, Steven Bedrick, William R. Hersh. Overview of the TREC 2021 Clinical Trials Track. Proceedings of the Thirtieth Text REtrieval Conference (TREC 2021) (2021)."
         }
       ]
     }

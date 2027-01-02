@@ -12,6 +12,7 @@ const flat = (text: string) => text.replace(/\s+/g, " ");
 describe("the facts", () => {
   it.each(Object.entries(facts))("%s is in its file, in the words it was taken from", (_name, one) => {
     expect(flat(readFileSync(join(ROOT, one.file), "utf8"))).toContain(flat(one.words));
+    if (typeof one.value === "string") return expect(one.words).toContain(one.value);
     const numbers = [...one.words.matchAll(/\d+(?:[.,]\d+)*/g)].map(([found]) =>
       Number(found.replace(/,/g, "")),
     );

@@ -29,6 +29,8 @@ export const ABOUT = "/about/";
 export const PRIVACY = "/privacy/";
 /** What the test of five AI setups found: for a reader who came for that, one link from home (Phase 6 Part B). */
 export const RESULTS = "/results/";
+/** How that test was run, in enough detail to run it again, with every limit. */
+export const METHODS = "/methods/";
 /** Vercel serves this file itself for an address the site does not have. */
 export const NOT_FOUND = "/404.html";
 
@@ -57,11 +59,11 @@ export function finderPath(nct: string): string {
 }
 
 export type Route =
-  | { kind: "home" | "help" | "about" | "privacy" | "results" | "not-found"; path: string }
+  | { kind: "home" | "help" | "about" | "privacy" | "results" | "methods" | "not-found"; path: string }
   | { kind: "story"; path: string; story: StoryPage }
   | { kind: "trial"; path: string; story: StoryPage; nct: string };
 
-/** The 42 pages: `sampled` holds each story's trials, by story id. */
+/** The 43 pages: `sampled` holds each story's trials, by story id. */
 export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Route[] {
   const stories = STORIES.flatMap((story): Route[] => {
     const trials = sampled.get(story.id) ?? [];
@@ -77,6 +79,7 @@ export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Rout
     { kind: "about", path: ABOUT },
     { kind: "privacy", path: PRIVACY },
     { kind: "results", path: RESULTS },
+    { kind: "methods", path: METHODS },
     { kind: "not-found", path: NOT_FOUND },
   ];
 }

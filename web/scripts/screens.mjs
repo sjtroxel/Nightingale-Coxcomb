@@ -259,6 +259,7 @@ function pageTypes() {
     { name: "about", path: "/about/" },
     { name: "privacy", path: "/privacy/" },
     { name: "results", path: "/results/" },
+    { name: "methods", path: "/methods/" },
     { name: "not-found", path: "/404.html" },
     ...finderTypes(),
   ];

@@ -2,7 +2,21 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2027-01-01, ~10:10 AM (PHASE 6 PART B: THE RESULTS PAGE DONE; NEXT, `/methods/`)
+## START HERE — where things stand, 2027-01-02, ~2:35 AM (PHASE 6 PART B: `/methods/` DONE; NEXT, `/methods/site/`)
+
+> **`/methods/` is done, and he approved its words and the results page's ten changed ones (~2:34 AM)** (`docs/phases/phase-6-site-part-b-IMPLEMENTATION.md` §11.3), $0. To look: `bash scratch/serve-site.sh methods/`, or `results/`.
+> **Two things the pages had wrong or had not said, both found tonight:** the test's patients are not all adults (nine of the 53 are children, none with cancer mentioned), and four of the test's 103 trials, though no patient, are also in the fifth setup's training data. Both are on the pages now. No score changes.
+> **His question, why a site about childhood cancer rests on this test,** is answered near the top of both pages.
+> **Gemini's and ChatGPT's free apps read both pages** as someone who might interview him would. 17 points held up and are fixed; each has its answer in `docs/phases/evidence/phase-6/outside-read/resolutions.md`.
+> **The page's own steps make all 2,100 requests,** each with its saved checksum (`docs/phases/evidence/phase-6/requests-rebuilt/`).
+> **Next:** `/methods/site/` (§7, §10's S rows; S1a's reason must say "mostly adult patients"), and step 6, the fresh session.
+> **For Phase 7's paid review (proposed, not decided):** add a hiring manager's question, and weight its sample of trial pages to the 253 explained by Claude alone, which no other company's model has read.
+> **His, open, and more urgent than it was:** the README's status paragraph (12/29) is out of date, and it is what an AI sent to the repo reads first.
+> **Nothing that `demo/situation/lock.toml` names may change.** The preview's key ends by itself about 1/30.
+> **The money:** unchanged, $23.05 of $30.
+> It rides in the commit "phase 6: methods page for the test": read its CI first.
+
+### 2027-01-01, ~10:10 AM (PHASE 6 PART B: THE RESULTS PAGE DONE; NEXT, `/methods/`)
 
 > **Part B's IMPLEMENTATION doc is approved, D1 to D6 as recommended** (`docs/phases/phase-6-site-part-b-IMPLEMENTATION.md`): a results page and two methods pages, one for the test and one for this site's own words. Eight days ahead of the calendar.
 > **Steps 1 and 2 are done, $0, and committed** (`phase 6: part b planned, every official request checked`, CI green) (its §11.1). `make requests-check` holds all 2,100 official requests to the frozen test set and settings, in CI. The old one-page site's code is gone; `web/src/data/page.json` stays, because the locked `score.py` writes it.

@@ -105,6 +105,8 @@ export interface Primary extends Difference {
   wording: string;
   /** The smallest difference the benchmark could reliably see, as found after the runs. */
   detectable: number;
+  /** The share of the judgments where one of the two was right and the other wrong, which that rests on. */
+  differ: number;
   /** The judgments both setups' answers could be used on, and how many each had right. */
   both: { n: number; a: Share; b: Share };
 }
@@ -118,6 +120,8 @@ export interface Results {
   n: number;
   patients: number;
   redraws: number;
+  /** The number that the draws start from. */
+  seed: number;
   floor: Share;
   scored: Readonly<Record<ScoredId, Scored>>;
   primaries: readonly Primary[];
@@ -126,6 +130,10 @@ export interface Results {
   teacherRule: Difference & { holds: boolean };
   /** As guessed before any run. */
   detectableBefore: number;
+  /** What that guess took for the share of judgments where two setups would differ. */
+  differBefore: number;
+  /** How often a difference of that size would be found. */
+  power: number;
   /** The five runs of Haiku, in the order they ran; the first is the official one. */
   haikuRuns: readonly Share[];
   haikuRange: number;
@@ -400,6 +408,7 @@ export function loadResults(root: string): Results {
         name: oneOf(o.name, ["P1", "P2", "P3"], field(where, "name")),
         wording,
         detectable: num(detectable.with_power, field(where, "detectable")),
+        differ: num(detectable.d, field(where, "detectable")),
         both: {
           n: int(both.n, field(where, "jointly_parsed.n")),
           a: share(both.a, field(where, "jointly_parsed.a")),
@@ -475,6 +484,7 @@ export function loadResults(root: string): Results {
     n,
     patients: int(redraws.patients, field(at, "redraws.patients")),
     redraws: int(redraws.count, field(at, "redraws.count")),
+    seed: int(redraws.seed, field(at, "redraws.seed")),
     floor: share(top.floor, field(at, "floor")),
     scored: all,
     primaries,
@@ -488,6 +498,8 @@ export function loadResults(root: string): Results {
     ),
     teacherRule: { ...teacher, holds },
     detectableBefore: num(before.with_power, field(within, "before_run")),
+    differBefore: num(before.d, field(within, "before_run")),
+    power: num(before.power, field(within, "before_run")),
     haikuRuns,
     haikuRange: num(haiku.range, field(haikuAt, "range")),
     haikuAllAgree: {

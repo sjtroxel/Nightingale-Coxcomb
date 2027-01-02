@@ -4,6 +4,11 @@
  */
 import raw from "./facts.json";
 
-export type FactName = keyof typeof raw;
+type Raw = typeof raw;
+/** The one fact that is a day, and not a number. */
+export type FactName = Exclude<keyof Raw, "locked-on">;
 
 export const fact = (name: FactName): number => raw[name].value;
+
+/** The day the rules of the test were locked, as `2026-12-14`. */
+export const LOCKED_ON: string = raw["locked-on"].value;

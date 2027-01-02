@@ -1762,6 +1762,76 @@ button.button {
 .figures tbody th {
   font-weight: 600;
 }
+/* The methods page (Phase 6 Part B IMPLEMENTATION doc section 6). Code is in the device's own font: the site's two are cut down to the letters it uses. */
+code,
+pre {
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+pre {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+.contents {
+  margin-top: 28px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.contents ol {
+  padding-left: 1.6em;
+}
+.contents a {
+  display: block;
+  padding: 9px 0;
+}
+.steps,
+.chain,
+.answers {
+  max-width: 48rem;
+}
+.steps li + li {
+  margin-top: 20px;
+}
+.steps h3 {
+  margin-top: 18px;
+  font-size: 18px;
+}
+.chain {
+  padding: 0;
+  list-style: none;
+}
+.chain li + li,
+.measure > li + li,
+.answers li + li {
+  margin-top: 8px;
+}
+.chain code {
+  display: block;
+  font-weight: 600;
+}
+.cited {
+  max-width: 42rem;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+}
+.cited p + p {
+  margin-top: 12px;
+}
+.sheet > section > div > * + * {
+  margin-top: 16px;
+}
+.sheet > section > div > .measure + .measure {
+  margin-top: 12px;
+}
+@media (min-width: 700px) {
+  .contents ol {
+    columns: 2;
+    column-gap: 48px;
+  }
+}
 .home-test {
   padding-top: 20px;
   border-top: 1px solid var(--line);

@@ -12,6 +12,7 @@ import {
   ABOUT,
   HELP,
   HOME,
+  METHODS,
   NOT_FOUND,
   ORIGIN,
   PRIVACY,
@@ -58,10 +59,10 @@ const meta = (doc: Document, name: string) =>
 const NORA_TRIAL = trialPath("nora", demo.samples.get("all")!.sampled[0]!);
 
 describe("the pages", () => {
-  it("are 42, one for each address, and no two addresses equal", () => {
+  it("are 43, one for each address, and no two addresses equal", () => {
     const routes = routesFor(new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled])));
-    expect(pages).toHaveLength(42);
-    expect(byPath.size).toBe(42);
+    expect(pages).toHaveLength(43);
+    expect(byPath.size).toBe(43);
     expect(pages.map((page) => page.path)).toEqual(routes.map((route) => route.path));
   });
 
@@ -142,7 +143,7 @@ describe("the pages", () => {
       expect(meta(doc, "twitter:card"), path).toBe("summary_large_image");
       images.add(meta(doc, "og:image")!);
     }
-    expect(images.size).toBe(42);
+    expect(images.size).toBe(43);
   });
 
   it("set the theme-color tags before the script", () => {
@@ -208,11 +209,11 @@ describe("the pages", () => {
   it("put the picture behind the header only where the doc says", () => {
     for (const [path, doc] of byPath) {
       const picture = doc.querySelector(".picture");
-      const plain = [HELP, ABOUT, PRIVACY, RESULTS, NOT_FOUND].includes(path);
+      const plain = [HELP, ABOUT, PRIVACY, RESULTS, METHODS, NOT_FOUND].includes(path);
       expect(picture === null, path).toBe(plain);
       expect(doc.querySelector("header.banner")!.classList.contains("over"), path).toBe(!plain);
       expect(doc.querySelector("main")!.classList.contains("sheet-wide"), path).toBe(
-        [HOME, RESULTS].includes(path) || path.includes("/NCT"),
+        [HOME, RESULTS, METHODS].includes(path) || path.includes("/NCT"),
       );
       if (picture !== null) {
         expect(picture.closest("header.banner"), path).not.toBeNull();

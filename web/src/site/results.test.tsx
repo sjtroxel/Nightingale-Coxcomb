@@ -236,11 +236,14 @@ describe("what the page must say", () => {
     expect(page.querySelector(".scores")!.textContent).not.toContain("GPT-4");
   });
 
-  it("says in its first lines that no child is in it, and shows the way back", () => {
-    const [heading, opening, back, child, notice] = [...page.children];
+  it("says in its first lines who the patients are, children among them, and shows the way back", () => {
+    const [heading, opening, childhood, back, child, notice] = [...page.children];
     expect(heading!.tagName).toBe("H1");
-    expect(text(opening)).toContain("adult patient");
-    expect(text(back)).toContain("never on a child\u2019s records");
+    expect(text(opening)).toContain("written description of a patient");
+    // Found 2027-01-02: the page had said that every one was an adult.
+    expect(text(childhood)).toContain("This site is about childhood cancer, and this test is not.");
+    expect(text(childhood)).toContain(`Nine of its ${results.patients} patients are children`);
+    expect(text(back)).toContain("None of the descriptions is anyone\u2019s medical record");
     expect(back!.querySelector("a")!.getAttribute("href")).toBe(ABOUT);
     expect(child!.querySelector("a")!.getAttribute("href")).toBe(FIND_LINK);
     expect(notice!.className).toBe("notice");

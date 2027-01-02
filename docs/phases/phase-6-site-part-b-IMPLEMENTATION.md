@@ -3,6 +3,7 @@
 > **APPROVED 2027-01-01 ~9:16 AM (his), D1 to D6 all as recommended (§13).** Drafted the same morning (Opus).
 > Written from the approved scope doc `phase-6-site.md` (Delivers 7 to 9 and 16, decisions 4 and 5, its amendments); `planning/06` §4, §5, §7 to §10; `planning/07` §1 to §13; the deviations log; the results files as committed;
 > Phase 3's, 4's and 5's as-built notes; Phase 6.5's §13.9 and §13.10 and Phase 6.6's §12.7, which list this part's share; `docs/DATA-LICENSES.md`; `web/` at `484c972`; and Horizon Compact's Phase 6.5 doc, which built the same kind of page.
+> **Corrected 2027-01-02: the test's patients are not all adults** (§11.3). Nine of the 53 are children. Where this doc says "adults" of the test, read it with that.
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
 
 **The point of this part, in one line:** a skeptical engineer can see what was measured, find every weakness stated before they find it themselves, and rebuild every number; and a parent who wanders in learns in the first lines that none of it is about their child.
@@ -167,7 +168,7 @@ In this order. **The sentences are drafted from `planning/06` §5's templates an
 
 | ID | Must say | From |
 |---|---|---|
-| R1 | Adults' written case descriptions, never children's records | `06` §5 |
+| R1 | ~~Adults' written case descriptions, never children's records~~ *Corrected 2027-01-02 (§11.3):* written case descriptions, not records; nine of the 53 are of children, none of them mentioning cancer | `06` §5 |
 | R2 | The physicians' 88.7 to 90.0% is each one's own labels against the consensus, by the paper; never "human accuracy" | `07` §1 |
 | R3 | What always giving the most common answer scores, beside every setup; the free model did no better than that | `07` §1; Phase 3 §16e |
 | R4 | P1 and P2 with both cut-off rates, and where P2's gain comes from | `07` §7.2 |
@@ -187,6 +188,7 @@ In this order. **The sentences are drafted from `planning/06` §5's templates an
 | M2a | The split by patient; test patients never used for a choice, or for training | `07` §3 |
 | M2b | Nobody graded the explanations | `07` §6.3 |
 | M2c | Claude built this, and three of the setups are Claude (D6) | finding 9 |
+| M2d | *(added 2027-01-02, his)* This site is about childhood cancer and the test is not; why it was used all the same; that nothing was measured for a child with cancer. Near the top of both pages, and the first of the limits | `00` §6, §7; his question of that day |
 | M3a | 56 left out, by reason; 959 on every result; GPT-4 rises half a point by it, because those judgments were harder than average | `07` §4 |
 | M3b | The review was filled in by Claude and decided by him, with no label in view | Phase 2 doc |
 | M3c | On 63 rows the physicians' units are finer than NIH's numbered rules, and why isn't known | Phase 2 doc §13 |
@@ -249,7 +251,7 @@ Opus for the words, the previews and the reviews; Sonnet for building the pages.
 | 2 `[done 2027-01-01, but for what comes with the pages]` (§11.1) | The readers, `facts.json`, the three addresses, the page's exceptions in the word checks, the old page out. ~~The three pages exist, marked unfinished~~ | |
 | 3 `[done 2027-01-01]` | Three previews of the results page | **He picked A,** the scores first (~9:39 AM, as recommended) |
 | 4 `[done 2027-01-01]` (§11.2) | The results page, whole | **He approved its words** (~9:58 AM) |
-| 5 | `/methods/`, then `/methods/site/` | **He approves each, on its own day if he likes** |
+| 5 (`/methods/` `[done 2027-01-02]`, §11.3) | `/methods/`, then `/methods/site/` | **He approves each, on its own day if he likes** |
 | 6 | The fresh session; fixes | **He starts it** (one command) |
 | 7 | Every screen in three engines, the breaks on purpose, Opus's review of the whole part, the explanation, the record here and in START HERE | **A look on his phone** |
 
@@ -281,6 +283,23 @@ Opus for the words, the previews and the reviews; Sonnet for building the pages.
 - **Found by looking:** on a phone two labels under a chart ran into each other, and on paper the tables came out as lists and the last one was cut short. The screen check had passed over the words in every drawing. It reads the charts' words now, and with the old fault put back it fails.
 - **The finder trials' pages** may link to exactly five pages now, not four: the footer's new link is the fifth.
 - **Checked:** every screen in Chromium, 327 looks, nothing found; `axe-core` on the page; the heaviest page of the site is 40.0 KB of 45. Firefox and Safari's engine wait for step 7.
+
+### 11.3 As built: step 5, `/methods/` (the first of its two pages)
+
+**2027-01-02, night (Opus). $0. APPROVED (his, ~2:34 AM): its 169 pieces of words, about 4,400 words, and the ten changed or added on the results page.** They are Claude's words that he approved (D4).
+
+- **Found while checking the page's facts: the results page said something false, in words already approved.** It called the test's patients adults, in three places. **Nine of the 53 are children,** from 6 months to 15 years old, and 191 of the 959 judgments are about them; one more description is of a group of travelers. None of the nine mentions cancer. NIH calls the patients "synthetic" (its README; `planning/01` §2), so no record of a child is in the test, and the site's notice stands as it is.
+  - **Where it came from:** `planning/06` §5's template, which nobody had held against the descriptions. This doc repeated it in four places. Nothing was online.
+  - **What changed:** the results page's description, opening and second paragraph (approved again), `planning/06` §5, R1, and a test that counts the children in the test set itself. **No score changes, and none is given for the children:** that was not planned before the results, and §16 allows no new analysis.
+  - S1a's reason ("adult notes") has the same fault. `/methods/site/` must say "written descriptions of mostly adult patients".
+- **The page** has §6's 13 sections. The sections say everything in §10's rows M1a to M13a, each held to its place by test. "Arm" is defined once and used nowhere else: "setup" reads better, and the page's exception in the word check is then for one sentence.
+- **M5 is proved on whole requests, not prompts only.** `evidence/phase-6/requests-rebuilt/by_the_page.py` follows the seven steps with none of the project's code, and reads the two bodies and the models' names from the built page. **2,100 of 2,100 have the checksum that was saved** when they were sent. The fresh session (step 6) still has to show that the words are enough for someone who didn't write them.
+- **The numbers:** a new reader, `read/record.ts` (the settings, runs, lock, children, reasons, training and money), and 35 more facts in `facts.json`, each found in its file by the words around it. The two bodies on the page are a saved request's own, with the words taken out, and the reader refuses runs that differ in anything else.
+- **Two things said that §6 didn't ask for.** The teacher's rule was one decision that rested on the test (M4). And the differences found in P2 and P3 are smaller than the smallest this test reliably sees, so a new test of its size would miss ones like them more than 20% of the time (M7). Both are readings of numbers the files already hold.
+- **His question, reading the draft: why does a site about childhood cancer rest on a test with nine children and no cancer among them?** The pages did not answer it. The design brief does (`planning/00`, 2026-11-29: widened to any condition so that NIH's benchmark applies). A paragraph near the top of both pages now says so, in words he approved ~2:17 AM, and it is the first of the limits (M2d).
+- **A free outside read, the same night** (`evidence/phase-6/outside-read/`, with a resolution for each point): he put both pages to Gemini's and ChatGPT's free apps, as someone who might interview him would. 17 points held up and are fixed. **One was a gap nobody here had named: 4 of the test's 103 trials, though no patient, are also in the fifth setup's training data.** More of the results page's words changed for it.
+- **Left for step 6:** M10 gives the script's result, and the fresh session's when there is one.
+- **Found by looking, not by a check:** "None of those Nine descriptions"; a line saying that the results page opens with the comparisons, which it doesn't; a number beside the wrong line of a phone's contents list.
 
 ## 12. Definition of done (this part's share)
 

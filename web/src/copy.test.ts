@@ -26,9 +26,16 @@ describe("the copy file", () => {
     expect(unwritten).toEqual([]);
   });
 
-  it("quotes NIH's citation and ClinicalTrials.gov's disclaimer, each with its source, and nothing else", () => {
+  it("quotes the five papers NIH asks to have cited and ClinicalTrials.gov's disclaimer, each with its source, and nothing else", () => {
     const quoted = everyEntry.filter((e) => e.voice === "quoted");
-    expect(quoted.map((e) => `${e.page}/${e.key}`)).toEqual(["site/source-disclaimer", "methods/citation"]);
+    expect(quoted.map((e) => `${e.page}/${e.key}`)).toEqual([
+      "site/source-disclaimer",
+      "methods/citation",
+      "methods/cited-sigir-1",
+      "methods/cited-sigir-2",
+      "methods/cited-sigir-3",
+      "methods/cited-trec",
+    ]);
     for (const entry of quoted) expect(entry.source).toBeTruthy();
   });
 });

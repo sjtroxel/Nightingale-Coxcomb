@@ -47,6 +47,14 @@ export function longDate(date: string): string {
   return `${month} ${Number(match[3])}, ${match[1]}`;
 }
 
+const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+
+/** A small count as a word, inside a sentence or, with `first`, at the start of one. Ten and up stay a number. */
+export function inWords(count: number, first = false): string {
+  const word = SMALL[count] ?? String(count);
+  return first ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}
+
 export type Say = (key: string, values?: Readonly<Record<string, string>>) => string;
 
 /** The words of one page of copy.json; what every page shares is on the page `site`. */
@@ -54,9 +62,9 @@ export function sayFrom(copy: Copy = fileCopy, page = "site"): Say {
   return (key, values = {}) => ownWords(fillSlots(entryOf(copy, page, key), values));
 }
 
-/** An entry with its `{slots}` left in, for a script of the page to fill. */
-export function unfilledFrom(copy: Copy = fileCopy): Say {
-  return (key) => ownWords(entryOf(copy, "site", key).text);
+/** An entry with its `{slots}` left in, for a script of the page to fill, or for a page that puts more than text in them. */
+export function unfilledFrom(copy: Copy = fileCopy, page = "site"): Say {
+  return (key) => ownWords(entryOf(copy, page, key).text);
 }
 
 /**

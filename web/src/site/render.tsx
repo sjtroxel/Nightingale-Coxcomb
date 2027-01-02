@@ -15,6 +15,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { FinderTrialPage } from "./pages/FinderTrialPage";
 import { HelpPage } from "./pages/HelpPage";
 import { HomePage } from "./pages/HomePage";
+import { MethodsPage } from "./pages/MethodsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { ResultsPage } from "./pages/ResultsPage";
@@ -25,6 +26,8 @@ import { loadDemo } from "./read/demo";
 import type { Demo } from "./read/demo";
 import { formOf, loadFinder } from "./read/finder";
 import type { Finder } from "./read/finder";
+import { loadRecord } from "./read/record";
+import type { TestRecord } from "./read/record";
 import { loadResults } from "./read/results";
 import type { Results } from "./read/results";
 import { STORIES, fileOf, finderPath, previewPath, routesFor } from "./routes";
@@ -74,9 +77,10 @@ interface Made {
   demo: Demo;
   finder: Finder;
   results: Results;
+  record: TestRecord;
 }
 
-function parts(route: Route, { say, unfilled, copy, demo, finder, results }: Made): PageParts {
+function parts(route: Route, { say, unfilled, copy, demo, finder, results, record }: Made): PageParts {
   const site = say("site-name");
   const titled = (title: string) => `${title} | ${site}`;
   switch (route.kind) {
@@ -206,9 +210,35 @@ function parts(route: Route, { say, unfilled, copy, demo, finder, results }: Mad
         line: tell("description"),
         picture: null,
         wide: true,
-        body: <ResultsPage say={say} tell={tell} results={results} />,
+        body: <ResultsPage say={say} tell={tell} results={results} young={record.children} />,
         preview: {
           name: "results",
+          kicker: null,
+          title: tell("title"),
+          line: tell("description"),
+          drawings: ALL_FOUR,
+        },
+      };
+    }
+    case "methods": {
+      const tell = sayFrom(copy, "methods");
+      return {
+        title: titled(tell("title")),
+        line: tell("description"),
+        picture: null,
+        wide: true,
+        body: (
+          <MethodsPage
+            say={say}
+            tell={tell}
+            unfilled={unfilledFrom(copy, "methods")}
+            named={sayFrom(copy, "results")}
+            results={results}
+            record={record}
+          />
+        ),
+        preview: {
+          name: "methods",
           kicker: null,
           title: tell("title"),
           line: tell("description"),
@@ -273,7 +303,7 @@ function pageOf(path: string, found: PageParts, say: Say, { build, assets }: Ren
   return { path, html, preview };
 }
 
-/** The 42 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
+/** The 43 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
 export function renderSite(options: RenderOptions, finder = loadFinder(options.root)): Rendered[] {
   const demo = loadDemo(
     options.root,
@@ -282,7 +312,9 @@ export function renderSite(options: RenderOptions, finder = loadFinder(options.r
   const copy = options.copy ?? fileCopy;
   const [say, unfilled] = [sayFrom(copy), unfilledFrom(copy)];
   const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
-  const made: Made = { say, unfilled, copy, demo, finder, results: loadResults(options.root) };
+  const results = loadResults(options.root);
+  const record = loadRecord(options.root, results);
+  const made: Made = { say, unfilled, copy, demo, finder, results, record };
   return routesFor(sampled).map((route) => pageOf(route.path, parts(route, made), say, options));
 }
 

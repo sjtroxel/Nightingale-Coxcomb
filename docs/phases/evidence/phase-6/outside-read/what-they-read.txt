@@ -1,0 +1,363 @@
+I am thinking of interviewing the person who made the project described below. They sent me two pages from its website, and I am not technical enough to judge them. Please read both in full and tell me whether this is real, careful work. I need your honest opinion, not a polite one. Judge only the text below; don't search the web.
+
+Please answer in this order:
+1. In three sentences, what would you tell me about this project?
+2. What is the strongest case against it? Argue it as a skeptical statistician would.
+3. Which sentences claim more than their evidence supports? Quote each one and say why.
+4. What contradicts something else on these pages, or looks wrong? Quote both places.
+5. What would you expect a careful project to tell me that these pages leave out?
+6. What was hard to follow, even for you? Quote it.
+7. Based on these pages alone, what can I fairly conclude about this person's skill, and what can I not?
+
+If a question has no real answer, say so and don't invent one.
+
+===== PAGE 1: THE RESULTS =====
+(The charts are left out; every value in them is in the text.)
+
+# What the test found
+Five AI setups took the same test: 959 judgments, each asking whether one written description of a patient fits one rule of a clinical trial. Three physicians had already settled the answer to each. This page shows how often each setup gave the same answer, what that cost, and where it went wrong.
+This site is about childhood cancer, and this test is not. It was used because physicians had already answered every question in it, and we had no such test for children with cancer. Nine of its 53 patients are children, and none of their descriptions mentions cancer. So these scores show how well AI models read the rules of clinical trials in general. How well they do it for a child with cancer has not been measured, here or by this project anywhere else.
+None of the descriptions is anyone’s medical record, and the test says nothing about how good the plain words on this site are. How those were made
+If you came here about a child, start with the search.
+Please talk over anything you read here with your child’s care team. This site is not medical advice, and it does not decide anything. The children in the stories are made up. The plain words were written by an AI model and have not been checked by a doctor. None of this has been tested on children’s medical records.
+
+## How often each setup gave the physicians’ answer
+Claude Opus 5.5 the largest Claude model
+79.1% 759 of 959; 95% interval 75.1% to 82.7%
+Claude Sonnet 5.5 the middle one
+77.4% 742 of 959; 95% interval 72.8% to 81.5%
+Claude Haiku 5.5 the smallest and cheapest
+74.0% 710 of 959; 95% interval 69.1% to 78.6%
+Free model, fine-tuned Qwen3.5-4B, trained further for this task
+70.7% 678 of 959; 95% interval 65.5% to 75.5%
+Free model, as published Qwen3.5-4B, on a laptop
+58.7% 563 of 959; 95% interval 52.5% to 65.1%
+The dot is the share of the 959 judgments on which a setup gave the physicians’ answer. The line through it is its interval, the range the true share probably sits in, which is wide because 959 judgments from 53 patients are not many.
+The thin upright line is what you would get by always giving the most common answer for each kind of rule: 624 of 959, or 65.1% (95% interval 59.9% to 69.6%). The free model, as published, did no better than that.
+The shaded band is how each of the three physicians’ own answers compared with the answer they settled on together, as the study’s paper reports it. The scale runs from 50% to 95%. The setups are in order of model and not of score.
+
+## Three questions, fixed before any result
+These were written down before any setup took the test, and so was the rule for reading the answer.
+
+### How close does a free model on a laptop get to the cheapest Claude model?
+The free model, as published, gave the physicians’ answer 15.3 points less often than Claude Haiku 5.5 (563 against 710 of 959; 98.3% interval 7.6 to 22.8 points less). The two are distinguishable on this benchmark.
+Answers that were cut off don’t explain it: 4 of the free model’s and 6 of Haiku’s. On the 867 judgments where both gave an answer that could be used, the free model was right on 556 and Haiku on 660.
+
+### Does training the free model further help?
+The fine-tuned model gave the physicians’ answer 12.0 points more often than the same model as published (678 against 563 of 959; 98.3% interval 1.4 to 21.3 points more). The two are distinguishable on this benchmark.
+The gain may be small, because its interval starts close to zero. Of the 115 more it got right, 64 come from fewer wrong answers and 51 from fewer answers that could not be used at all. Answers cut off were 4 before the training and 0 after it.
+It was trained on the answers of a larger free model, its teacher, which took the test too and was right on 678 of 959: 70.7% (95% interval 64.3% to 76.4%). The two counts happen to be the same here. The difference between the two models could be anything from 7.3 points less to 6.7 points more (95% interval).
+
+### Does the most expensive Claude model agree with the physicians more often than the cheapest?
+Claude Opus 5.5 gave the physicians’ answer 5.1 points more often than Claude Haiku 5.5 (759 against 710 of 959; 98.3% interval 1.2 to 9.2 points more). The two are distinguishable on this benchmark.
+Haiku took the test five times, and its count moved between 693 and 733 of 959, a spread of 4.2 points. That is nearly as wide as the difference, and the interval does not include it. The comparison uses Haiku’s first run, as decided beforehand.
+
+## Where they go wrong
+
+### Saying there isn’t enough to go on
+On 274 of the 959 judgments, the physicians’ answer was that the description doesn’t give enough information. All five setups missed many of these, and most often answered as if it did.
+Setup | Found, of 274 | 95% interval | Said it in all
+Claude Opus 5.5 | 141 (51.5%) | 42.5% to 59.7% | 163
+Claude Sonnet 5.5 | 120 (43.8%) | 35.3% to 52.1% | 143
+Claude Haiku 5.5 | 102 (37.2%) | 28.4% to 47.5% | 125
+Free model, fine-tuned | 72 (26.3%) | 19.8% to 33.2% | 86
+Free model, as published | 171 (62.4%) | 53.2% to 71.0% | 363
+The free model found the most, but it also gave this answer most often when it was wrong. After its training it found the fewest. So the training that raised its score also made it less likely to say when it couldn’t tell.
+
+### Rules that keep the patient out
+On 32 judgments, the physicians’ answer was that the rule keeps the patient out of the trial. Missing one of these could matter most to a patient. But 32 is a small number to go by, so the ranges are wide.
+Setup | Found, of 32 | 95% interval | Said it in all | The physicians agreed
+Claude Opus 5.5 | 25 (78.1%) | 60.0% to 92.9% | 74 | 25 (33.8%; 22.4% to 45.3%)
+Claude Sonnet 5.5 | 27 (84.4%) | 65.6% to 97.1% | 82 | 27 (32.9%; 20.5% to 46.9%)
+Claude Haiku 5.5 | 28 (87.5%) | 75.0% to 97.1% | 107 | 28 (26.2%; 16.7% to 37.0%)
+Free model, fine-tuned | 24 (75.0%) | 55.9% to 91.7% | 110 | 24 (21.8%; 12.5% to 32.7%)
+Free model, as published | 15 (46.9%) | 24.1% to 67.9% | 30 | 15 (50.0%; 29.2% to 68.8%)
+Four of the five said this more than twice as often as the physicians did, so most of the times they said it, the physicians didn’t agree. The free model, as published, missed more than half of the 32.
+
+### Answers that could not be used
+A setup had to answer in a fixed form. An answer that couldn’t be read, or that skipped the rule, counts as wrong in every figure on this page. No setup refused to answer, and no request went without a reply.
+Setup | Wrong answer | Unreadable | Rule skipped | Not one of the allowed answers | Cut off
+Claude Opus 5.5 | 200 | 0 | 0 | 0 | 0
+Claude Sonnet 5.5 | 215 | 2 | 0 | 0 | 0
+Claude Haiku 5.5 | 236 | 7 | 0 | 0 | 6
+Free model, fine-tuned | 249 | 0 | 17 | 15 | 0
+Free model, as published | 313 | 47 | 7 | 25 | 4
+Nobody has checked whether the reasons the setups gave for their answers were right. Only the answers were scored.
+
+## What it cost, and how long it took
+Prices are for 1,000 judgments, at Anthropic’s prices on December 10, 2026. Sent as a batch, a request costs half and is answered when there is room. A service that answers people at once would pay the full price.
+Setup | As a batch | Full price | Time | Thinking, tokens a call | Answer, tokens a call
+Claude Opus 5.5 | $1.98 | $3.96 | 210 calls in two batches, 111 and 97 seconds | 264 | 349
+Claude Sonnet 5.5 | $0.67 | $1.35 | 210 calls in 87 seconds | 4 | 321
+Claude Haiku 5.5 | $0.09 | $0.19 | 210 calls in 170 seconds | 975 | 441
+Free model, fine-tuned | no charge | no charge | 3.3 seconds a judgment | off | 488
+Free model, as published | no charge | no charge | 3.6 seconds a judgment | off | 580
+A token is a piece of a word. The three Claude models were set to the same effort, and still thought very different amounts before answering: Sonnet hardly at all. The free model ran with its thinking turned off, as its teacher did.
+The free model ran on one laptop, with an NVIDIA GeForce RTX 4050 graphics card, and the electricity isn’t counted. Training it cost $3.56 once, for rented graphics cards. A batch’s time is for all its calls together, so it can’t be compared with the laptop’s.
+The Claude models and the free model took the test on December 16, 2026, and the fine-tuned model on December 20, 2026. Newer models have come out since.
+
+## GPT-4’s saved answers
+The study this test comes from was about GPT-4, an older model from OpenAI, and it saved GPT-4’s answers. On the same judgments they agree with the physicians’ on 842 of 959: 87.8% (95% interval 83.9% to 91.2%), more often than any of the five. But the physicians gave their answers with GPT-4’s in front of them, and may sometimes have gone along with it. Nobody can tell from the data how much that helped it, so GPT-4 is not on the chart.
+
+## Every other pair
+These 13 differences are here to be complete. They were not among the three questions, so none of them is a finding: with this many pairs, one can stand out by chance. A plus means that the first of the two gave the physicians’ answer more often. Where GPT-4 is one of them, what is said above about its answers applies.
+Show all of them
+Pair | Difference in points | 95% interval
+Claude Opus 5.5 and Claude Sonnet 5.5 | +1.8 | −0.5 to +4.1
+Claude Opus 5.5 and Free model, as published | +20.4 | +14.1 to +26.7
+Claude Opus 5.5 and Free model, fine-tuned | +8.4 | +4.2 to +13.1
+Claude Sonnet 5.5 and Claude Haiku 5.5 | +3.3 | +0.1 to +6.6
+Claude Sonnet 5.5 and Free model, as published | +18.7 | +12.1 to +25.0
+Claude Sonnet 5.5 and Free model, fine-tuned | +6.7 | +2.4 to +11.5
+Claude Haiku 5.5 and Free model, fine-tuned | +3.3 | −1.1 to +8.4
+Claude Opus 5.5 and GPT-4 | −8.7 | −12.3 to −4.9
+Claude Sonnet 5.5 and GPT-4 | −10.4 | −14.2 to −6.5
+Claude Haiku 5.5 and GPT-4 | −13.8 | −18.2 to −9.2
+Free model, as published and GPT-4 | −29.1 | −36.3 to −21.6
+Free model, fine-tuned and GPT-4 | −17.1 | −22.5 to −11.7
+The teacher model and Free model, fine-tuned | 0.0 | −7.3 to +6.7
+
+## Check it yourself
+Every reply the setups gave is public, and so is the code that scores them. A check scores them again each time the project changes, and must get exactly these figures.
+How the test was run
+- The figures, as data
+- Every request and reply
+- The code that scores them
+- What was fixed beforehand
+
+===== PAGE 2: THE METHODS =====
+
+# How the test was run
+This page is for a reader who wants to check the test of five AI setups, or to run it again. It says how the test was made and scored, what changed along the way, and what the scores can’t show.
+This site is about childhood cancer, and this test is not. It was used because physicians had already answered every question in it, and we had no such test for children with cancer. Nine of its 53 patients are children, and none of their descriptions mentions cancer. So these scores show how well AI models read the rules of clinical trials in general. How well they do it for a child with cancer has not been measured, here or by this project anywhere else.
+Nothing here is about the plain words on this site, which were made and checked in other ways.
+What the test found
+Please talk over anything you read here with your child’s care team. This site is not medical advice, and it does not decide anything. The children in the stories are made up. The plain words were written by an AI model and have not been checked by a doctor. None of this has been tested on children’s medical records.
+
+## Two things to know first
+
+### The physicians had GPT-4’s answers in front of them
+The answers that every setup is scored against come from a study at the National Institutes of Health (NIH), which tested GPT-4 on the rules of clinical trials. Its physicians were shown GPT-4’s answers, and graded the reasons it gave, before they wrote down their own. Where a physician had no strong view, GPT-4’s answer may have stood. That would raise GPT-4’s score, and nobody can tell from the data by how much.
+The physicians saw none of the five setups tested here, so comparing the five with each other is fairer than comparing any of them with GPT-4. It may still not be quite fair, since a setup that tends to answer the way GPT-4 does would be helped too.
+
+### The models may have seen the test before
+The descriptions of the patients have been public since 2016 and the physicians’ answers since 2024, so any of the models may have read them in training. One check cost nothing. The free model was given the first half of 10 descriptions and asked to go on, and what it wrote was held against the real second half. It repeated 10 or more words in a row in 0 of the 10.
+That proves little, because a model can have read something without repeating it, and because only the free model was asked. Even a hit would have shown that it knew the descriptions, and not that it knew the answers.
+
+## The test
+The test is NIH’s TrialGPT benchmark. It has 53 written descriptions of patients, which make 105 pairs of a patient and a trial, and it asks about each pair’s rules one at a time. That comes to 1,015 judgments. Three physicians answered every one; where at least two agreed, theirs is the answer, and where all three differed they talked until they agreed.
+NIH calls the patients synthetic, so these are not anyone’s medical records. Each description is 3 to 14 sentences long, which is far shorter and tidier than a real record. Nine of the 53 patients are children, from 6 months to 15 years old, and 191 of the 959 judgments scored here are about them. None of their descriptions mentions cancer. The children were not scored apart, because that was not planned before the results were known.
+A rule about who the trial is looking for has four possible answers, and so does a rule about who it can’t take:
+- Who the trial is looking for: “included”, “not included”, “not enough information”, “not applicable”
+- Who the trial can’t take: “excluded”, “not excluded”, “not enough information”, “not applicable”
+Two of these are far more common than the rest. A script that answers “not enough information” to every rule of the first kind and “not excluded” to every rule of the second is right on 624 of 959: 65.1% (95% interval 59.9% to 69.6%). A setup’s score means little until it is set beside that.
+The models and their settings were chosen with 75 other patients, from a set called TREC 2021, and the fifth setup was trained on answers about that set. No model was shown one of the test’s own patients until the rules were locked. Before that, their descriptions had gone only to Anthropic’s token counter, which gives back a number and no answer.
+Each setup also gave a reason for every answer. Nobody has graded those, so the scores say nothing about whether the reasons are any good.
+The project’s files call each setup an arm, which in a clinical trial means a group of patients given the same treatment. On this page they are setups.
+Much of this was made with Claude, and three of the five setups are Claude models. Claude Code, Anthropic’s programming tool, wrote the project’s code and drafted this page; the person who runs the project decided what to measure and how, and approved the words. What stands against a tilt is that the rules were locked before any setup was scored, that another company’s model reviewed them first, and that every reply is public, so anyone can score them again.
+
+## Which judgments count
+Of the 1,015 judgments, 959 are scored, and they are the same 959 for every setup and for GPT-4. The other 56 were left out because no answer of a setup could fairly be held against the physicians’:
+- 2 have no rule to judge: its text is missing, or is the one word “none”.
+- 33 share a numbered rule with another judgment. A setup gives one answer to a rule, and it can’t stand for two.
+- 16 are about a heading and the rules under it together, which a setup answers one by one.
+- 5 are about words that are in none of the trial’s numbered rules of that kind.
+Leaving them out made the test a little easier. GPT-4 had been right on 42 of the 54 judgments this review took out, which is less often than on the rest, so its own score went up by about half a point. No setup had been scored by then.
+Which ones to leave out was settled without the physicians’ answers in view. The rules for it were written first. Claude then went through the rows, and the person who runs the project decided the 16 where Claude’s reading differed from what those rules proposed.
+On 63 rows, the physicians judged a piece of one of NIH’s numbered rules and not the whole of it. The likeliest reason is that the tool they worked with cut up the text in another way, but that can’t be checked. Every setup was shown the rules as NIH’s own code numbers them.
+The sentences of each description carry the numbers they have in the physicians’ file. Numbering them again with NIH’s method gave the same result for all 52 descriptions where it could be tried. The last one is missing from the file that would be needed.
+
+## The five setups
+These are the names the models were asked for by, with the settings that differ. A name that starts with nc is a copy made in this project. Everything else that was sent is under “How a request is built”.
+Setup | Model | Where it ran | Thinking | Longest reply, in tokens
+Claude Opus 5.5 | claude-opus-5-5 | Anthropic, in batches | effort “high” | 6,000
+Claude Sonnet 5.5 | claude-sonnet-5-5 | Anthropic, in batches | effort “high” | 6,000
+Claude Haiku 5.5 | claude-haiku-5-5 | Anthropic, in batches | effort “high” | 6,000
+Free model, fine-tuned | nc-qwen3.5-4b-fine | one laptop | off | 8,192
+Free model, as published | nc-qwen3.5-4b-base | one laptop | off | 8,192
+The teacher model | nc-qwen3.5-27b-teacher | a rented graphics card | off | 8,192
+The effort and the longest reply were set by rules written before a small trial run. All three Claude models had the same effort, which doesn’t mean that they thought equally hard: Haiku spent 975 tokens on thinking in an average call, Opus 264 and Sonnet 4. (A token is a piece of a word.) They were sent no setting for chance, so Anthropic’s own applied, and asking them again would give somewhat different answers. None of them could pass a request on to another model.
+The free model is Qwen3.5-4B, which anyone can download. It was picked from three by a rule written before they were tried, and it ran with its thinking turned off. On a few trial calls, a typical answer took about 165 seconds with thinking and about 10 seconds without it, and with it one call ran out of room. Its teacher answered without thinking too, so the trained copy never learned to think, and turning it on for the other copy alone would have spoiled the comparison.
+Both copies of the free model were made from its publisher’s own files in the same way, and cut down to about 5 bits a number so that they fit on a laptop’s graphics card. That changes a model. The copy made here and the ready-made one in Ollama’s library gave the same answer on 60 of 124 rules. So the free model’s score belongs to this copy of it, and another copy could score differently.
+
+### How the fifth setup was trained
+The fifth setup is the free model trained further on the answers of a larger free model, Qwen3.5-27B, its teacher. The teacher answered 3,000 requests about the other set of patients, and 2,798 of its answers were used. Of the rest, 195 could not be read, 4 were cut off, and 3 came from a request with a character that two of the programs count differently.
+The training went over those answers three times. After each pass the model was tried on 285 answers about 10 patients it was never trained on; the copy from pass two did best, and was the one kept. The rules allowed three attempts with different settings, and only the first was made. The kept copy took the test once.
+No answer from a Claude model is in the training data. What the training added to the model is public, and so are the answers it learned from.
+One decision did rest on the test. A rule written beforehand said that nothing would be trained unless the teacher’s score was clearly above the free model’s, with the whole of the 95% interval above zero. The teacher got 678 of 959 right and the free model 563, a difference of 12.0 points (95% interval 4.1 to 19.5), so the training went ahead.
+- The fifth setup’s files
+
+## How a request is built
+Each pair of a patient and a trial makes two requests, one for each of the trial’s lists of rules. That is 210 requests, with 1,094 rules in them. The instructions are NIH’s own, word for word. These steps make every request, and these are the files they need:
+- The physicians’ file
+- The trials’ file
+- The extract, for three trials the trials’ file lacks
+- The four prompt files
+- Take the patient’s description from note, in any of that patient’s rows of the physicians’ file, and use it exactly as it stands. Its sentences are already numbered from zero. The last one, about consent, is there already too, so the prompt file that holds it isn’t needed.
+- Find the trial by its number, NCTID, in the trials’ file. Each patient has up to three groups of trials there, named "0", "1", "2"; look through all of that patient’s groups. If the trial isn’t in them, take it from any other patient who has it, because the entries are the same. If nobody has it, take its record from the extract. Of the 210 requests, 202 use the patient’s own entry, 2 another patient’s and 6 the extract.
+- Take the rules from inclusion_criteria for the first list, or from exclusion_criteria for the second. Cut the text wherever two line breaks stand together, and trim the blank space from both ends of each piece. Leave out any piece that holds the words inclusion criteria or exclusion criteria, in capitals or not, and any piece shorter than 5 characters. Number the rest from zero, in order.
+- Write the trial out by joining these in order, where \n is a line break and the names outside the quotation marks are fields of the trial’s entry. The fifth line has Inclusion criteria or Exclusion criteria, by the list. A list with no rule left is sent all the same, and there are two of those.
+"Title: " + brief_title + "\n"
+"Target diseases: " + diseases_list, joined with ", " + "\n"
+"Interventions: " + drugs_list, joined with ", " + "\n"
+"Summary: " + brief_summary + "\n"
+"Inclusion criteria:\n "
+for each rule: its number + ". " + the rule + "\n"
+"\n"
+- The system message is system-inclusion.txt or system-exclusion.txt, by the list. The user message is user.txt, with the description in place of {patient} and the trial in place of {trial}. Each file ends with one line break that is not part of the message.
+- Put the two messages into the body of a request, with the model’s name from the table above. These are whole: nothing was sent beside what they hold.
+
+### To a Claude model
+{
+  "max_tokens": 6000,
+  "messages": [
+    {
+      "content": "[the user message]",
+      "role": "user"
+    }
+  ],
+  "model": "[the model]",
+  "output_config": {
+    "effort": "high"
+  },
+  "system": "[the system message]"
+}
+
+### To a local model, the teacher included, through Ollama
+{
+  "messages": [
+    {
+      "content": "[the system message]",
+      "role": "system"
+    },
+    {
+      "content": "[the user message]",
+      "role": "user"
+    }
+  ],
+  "model": "[the model]",
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "presence_penalty": 0.0,
+    "seed": 20261202,
+    "temperature": 0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "stream": false,
+  "think": false,
+  "truncate": false
+}
+- Each saved request has a checksum beside it. To get the same one, write the body as JSON with its keys in alphabetical order, no spaces or line breaks between them and every character as itself, in UTF-8. Write the numbers as they are above, so 0 stays 0 and 0.0 stays 0.0. Then take the SHA-256.
+
+## How an answer is scored
+A reply has to hold a JSON object with an entry for each rule, under its number: the reason, the sentences it rests on and the answer. Words around the object are ignored, and if there are several such objects, the one that starts last counts. Nothing in a reply is repaired.
+An answer is right if it is the same as the physicians’, apart from capitals and spaces. No other wording is taken for it.
+Everything else is wrong, and is also counted by what went wrong: no object could be read, a rule was skipped, or the answer was not one of the four for its kind of rule. A reply that reached the longest length allowed loses every rule in it, even those it had already answered. So would a refusal or a missing reply, but there were none.
+One rule is strict on purpose. If an object holds a number that none of the rules has, every answer in it is lost, because it is no longer certain which rule each was meant for.
+No request was ever sent again because of what came back. To ask until a reply can be read would be to choose the answer.
+
+## Intervals and comparisons
+A patient brings between 3 and 43 judgments, and a model that misreads a patient tends to get several of them wrong together. So the intervals come from drawing patients again, and not judgments. 53 patients are drawn at random from the 53, some of them more than once, and the score is worked out on those; this is done 10,000 times, and a 95% interval is the range that the middle 95% of the scores fall in. The draws start from a fixed number, 20261202, so anyone gets the same ones.
+This way of making an interval works less well when there are few patients, and 53 is few. The wider intervals, of 98.3%, may hold the true value a little less often than they claim.
+Three comparisons were fixed before any result was known, and the results page gives each of them a place of its own. Each sets two setups side by side on the same judgments and the same draws. Three chances to be fooled are more than one, so each has a 98.3% interval, which keeps the chance of any false alarm near 5%. If the interval leaves out zero, the two setups are called distinguishable on this benchmark. If it doesn’t, they are called not distinguishable, which would not have meant that they are equal. Any other pair of scores only describes what happened.
+How small a difference can this test see? The guess before the runs was 5.7 points, and it supposed that two setups would part ways on 10% of the judgments. They parted on 37%, 41% and 15%, which puts the answer at 10.7 points for the first comparison, 13.8 for the second and 5.4 for the third. The differences found in the second and the third, 12.0 and 5.1 points, are smaller than that. A new test of the same size would be expected to miss differences like those more than 20% of the time.
+
+## What was fixed before, and what changed after
+On December 14, 2026, before any setup was scored, the rules of the test were locked: 29 files, among them the prompt, the test set, the settings, and the code that builds the requests and scores the replies. Their checksums are in one file, whose own checksum, c1446de36bb0, is saved with every reply. The lock has a public tag, and a copy in Software Heritage’s archive, which nobody on this project can change.
+- The locked version
+- The copy in the archive
+- The rules as locked
+The day before, a model from another company, Google’s Gemini 4 Carbon, reviewed the rules and made nine findings. Claude checked each one against the files, and the person who runs the project decided what to do about it. Eight led to a change in what the rules say, one was turned down, and no setting changed.
+From then on, every change to how a run is sent, saved or scored went into a log, with its effect on the runs. The log has nine entries:
+- The log is a file of its own. The rules had a place for it at their end, but adding to them would have broken the lock.
+- The code that gathers the scored parts into the results was not part of the lock. It was written afterwards, and locked on its own before any official reply.
+- What the spread of Haiku’s five runs means was defined before they ran.
+- A reply from a model other than the one asked would count as no reply, and would not be asked for again. It never happened.
+- This entry changes nothing. It records how the runs kept to the three before it.
+- The plan for training the fifth setup left some choices open. They were fixed in three locked steps, the first of them before the teacher answered anything.
+- The training script turned out to hold the model in a rougher form than the plan allowed. That was corrected before the training.
+- The code of the second entry learned to score the teacher and the fifth setup, and was locked again before the teacher took the test.
+- The three answers with the character that two programs count differently were taken out of the training data.
+None of this touched the replies or the scores of the first four setups. The seventh entry and the ninth changed how the fifth was trained, before it was.
+- The log
+
+## Every run
+These are all the official runs that were started. None was stopped, begun again or thrown away, and every request got a reply.
+Run | Day | Requests | Replies
+Free model, as published | December 16, 2026 | 210 | 210
+Free model, the check of its memory | December 16, 2026 | 10 | 10
+Claude Haiku 5.5 | December 16, 2026 | 210 | 210
+Claude Sonnet 5.5 | December 16, 2026 | 210 | 210
+Claude Opus 5.5 | December 16, 2026 | 210 | 210
+Claude Haiku 5.5, run 2 | December 16, 2026 | 210 | 210
+Claude Haiku 5.5, run 3 | December 16, 2026 | 210 | 210
+Claude Haiku 5.5, run 4 | December 16, 2026 | 210 | 210
+Claude Haiku 5.5, run 5 | December 16, 2026 | 210 | 210
+The teacher model | December 18, 2026 | 210 | 210
+Free model, fine-tuned | December 20, 2026 | 210 | 210
+Before and between them came 23 trial runs and rehearsals, and eight runs for the fifth setup’s training, all with other patients. Their replies are public as well, and no score on this site comes from them.
+Haiku ran five times, to see how far its score moves with nothing changed. The comparisons use its first run, as decided beforehand. Nobody knows how far the others would move, since each of them ran once.
+Every saved reply has a field named git_clean, and on all those from Claude it says false. It means that there were new files in the project’s folder when the reply was saved, and it is always so when a batch is collected. Nothing relies on that field. What ties a reply to the locked files is their checksum, which is saved with it.
+Opus ran as two batches of 105. Before a run is sent, the project’s own check adds up the most it could cost, and for Opus in one piece that was more than the account held. The split was decided before any reply had come back.
+These are the scores of the models named here, on the days they ran. Newer models have come out since, and the test says nothing about them.
+
+## Check it yourself
+The project’s code checks itself from one end to the other, each time it changes, at no cost:
+- make testset-check NIH’s files make the test set, byte for byte.
+- make requests-check The test set and the locked settings make all 2,100 requests that were sent in the official runs, byte for byte.
+- make results-check The saved replies make the results, byte for byte.
+- make lock-check The 29 locked files are as they were on the day of the lock.
+The steps under “How a request is built” were tried as well, by a short script that follows them and uses none of the project’s code. It made the same 2,100 requests.
+So scoring the saved replies again must give exactly the same figures. Asking the Claude models again can’t, because every answer is a new draw. Across Haiku’s five runs, all five were right or all five were wrong on 784 of the 959 judgments, and on the rest they were split.
+The two local setups can be rebuilt. A script in the project makes the free model from its publisher’s files, and the fifth setup’s files hold what the training added to it. Both ran on one Windows laptop with an NVIDIA GeForce RTX 4050 graphics card, in Ollama 0.40.22. They always take the likeliest next word, so running them again should give almost the same replies. On another graphics card, or in another version of Ollama, they may differ.
+- Every request and reply
+- The code that scores them
+- The script that makes the free model
+- The script that follows the steps
+
+## The money
+The project set itself a limit of $30.00 for everything, this site included. By December 31, 2026 it had spent $23.05:
+What for | Spent
+An outside review of the plan, by another company’s model | $0.97
+Trial runs before the test | $0.21
+The Claude models’ official runs | $3.00
+Rented graphics cards, for the teacher and the training | $3.56
+Trying out the prompts for the stories’ plain words | $0.42
+The plain words beside the stories | $7.24
+Outside reviews of the test’s rules and of the stories’ plain words | $0.66
+The plain words in the search | $6.53
+The box for your own situation, built and tested | $0.46
+Two of these cost more than was first set aside: the plain words beside the stories, which had $5.00, and those in the search, which had $6.00. The difference came from parts that had cost less.
+The total is what was paid for AI models and for rented graphics cards. It leaves out the Claude subscription the project was built with, the laptop and its electricity.
+
+## Every limit, together
+Each of these is explained further up.
+- The test is not about childhood cancer. Few of its patients are children, and none of the children’s descriptions mentions cancer. The test
+- The physicians gave their answers with GPT-4’s in front of them. Two things to know first
+- Any of the models may have seen the test before. Two things to know first
+- The test is one task, on short written descriptions. Real medical records are longer and messier. The test
+- Nobody has graded the reasons the setups gave. The test
+- Much of the project was made with Claude, and three of the five setups are Claude models. The test
+- Some judgments were left out, and those that remain are a little easier. Which judgments count
+- The setups didn’t think equally hard, and the free ones didn’t think at all. The five setups
+- The free model’s score belongs to one cut-down copy of it. The five setups
+- The fifth setup was trained once, with one group of settings. The five setups
+- A reply in the wrong form loses its answers, even if they were right. How an answer is scored
+- There are few patients, so the intervals are wide and a small difference can go unseen. Intervals and comparisons
+- Only Haiku was run more than once. Every run
+- The scores are for the models named, and newer ones have come out since. Every run
+
+## Sources
+The test, its instructions and the physicians’ answers are NIH’s, and NIH has placed them in the public domain. It asks for this paper to be cited:
+Qiao Jin, Zifeng Wang, Charalampos S. Floudas, Fangyuan Chen, Changlin Gong, Dara Bracken-Clarke, Elisabetta Xue, Yifan Yang, Jimeng Sun, Zhiyong Lu. Matching patients to clinical trials with large language models. Nature Communications 15, 9074 (2024).
+The patients come from two older sets, the first for the test and the second for everything before it. NIH asks for these papers to be cited:
+Bevan Koopman, Guido Zuccon. A test collection for matching patients to clinical trials. Proceedings of the 39th International ACM SIGIR Conference on Research and Development in Information Retrieval, 669-672 (2016).
+Kirk Roberts, Matthew S. Simpson, Ellen M. Voorhees, William R. Hersh. Overview of the TREC 2015 Clinical Decision Support Track. Proceedings of the Twenty-Fourth Text REtrieval Conference (TREC 2015) (2015).
+Matthew S. Simpson, Ellen M. Voorhees, William R. Hersh. Overview of the TREC 2014 Clinical Decision Support Track. Proceedings of the Twenty-Third Text REtrieval Conference (TREC 2014) (2014).
+Kirk Roberts, Dina Demner-Fushman, Ellen M. Voorhees, Steven Bedrick, William R. Hersh. Overview of the TREC 2021 Clinical Trials Track. Proceedings of the Thirtieth Text REtrieval Conference (TREC 2021) (2021).
+The trials’ text was written by the people who run each trial, and comes from ClinicalTrials.gov, a service of the National Library of Medicine. NIH packaged it with the test.
+The free model and its teacher are Qwen’s, under the Apache License 2.0.
+None of them has checked or endorsed this project.
+- Every source, with its terms

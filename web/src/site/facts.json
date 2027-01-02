@@ -8,5 +8,175 @@
     "value": 0.9,
     "file": "docs/planning/07-EVAL-SPEC.md",
     "words": "**The physicians' 0.887-0.900** is, by the paper's wording, each physician's own labels scored against the"
+  },
+  "seen-patients": {
+    "value": 2016,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "has been public since 2024, and the patients since 2016."
+  },
+  "seen-answers": {
+    "value": 2024,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "has been public since 2024, and the patients since 2016."
+  },
+  "probe-words": {
+    "value": 10,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "Report how many continuations match the real note word for word for 10 or more words in a row."
+  },
+  "pairs": {
+    "value": 105,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "105 patient-trial pairs from 53 patients in the SIGIR cohort, 1,015 patient-criterion pairs."
+  },
+  "rows": {
+    "value": 1015,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "105 patient-trial pairs from 53 patients in the SIGIR cohort, 1,015 patient-criterion pairs."
+  },
+  "trec-patients": {
+    "value": 75,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "| **Development and training:** TREC 2021 (`01` §2) | 75 |"
+  },
+  "held-patients": {
+    "value": 10,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "| **Held-out training slice** | 10 of the 75, drawn by seed `20261202` |"
+  },
+  "sentences-fewest": {
+    "value": 3,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "| Sentences per note | 3 to 14, median 6 |"
+  },
+  "sentences-most": {
+    "value": 14,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "| Sentences per note | 3 to 14, median 6 |"
+  },
+  "calls": {
+    "value": 210,
+    "file": "benchmark/testset/testset-v1.toml",
+    "words": "count = 210 criteria_shown = 1094"
+  },
+  "rules-shown": {
+    "value": 1094,
+    "file": "benchmark/testset/testset-v1.toml",
+    "words": "count = 210 criteria_shown = 1094"
+  },
+  "trial-own": {
+    "value": 202,
+    "file": "benchmark/testset/testset-v1.toml",
+    "words": "\"sigir-retrieved-trials\" = 202 \"sigir-retrieved-trials (another patient's list)\" = 2 \"trial-info\" = 6"
+  },
+  "trial-other": {
+    "value": 2,
+    "file": "benchmark/testset/testset-v1.toml",
+    "words": "\"sigir-retrieved-trials\" = 202 \"sigir-retrieved-trials (another patient's list)\" = 2 \"trial-info\" = 6"
+  },
+  "trial-extract": {
+    "value": 6,
+    "file": "benchmark/testset/testset-v1.toml",
+    "words": "\"sigir-retrieved-trials\" = 202 \"sigir-retrieved-trials (another patient's list)\" = 2 \"trial-info\" = 6"
+  },
+  "empty-lists": {
+    "value": 2,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "| Calls with zero numbered criteria | **2**,"
+  },
+  "overruled": {
+    "value": 16,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "he decided the 16 disagreements"
+  },
+  "review-removed": {
+    "value": 54,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "Of the 54 judgments the second list adds, GPT-4 was right on 42 (0.78)"
+  },
+  "review-removed-right": {
+    "value": 42,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "Of the 54 judgments the second list adds, GPT-4 was right on 42 (0.78)"
+  },
+  "finer-units": {
+    "value": 63,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "| **B.** No prefix match, but the criterion text lies inside exactly one numbered criterion | **63** "
+  },
+  "notes-same": {
+    "value": 52,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "| **52 of 52**: no disagreement on any note that can be checked |"
+  },
+  "seconds-thinking": {
+    "value": 165,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "`qwen3.5:4b` 2 of 3 in full, median 165 s per call"
+  },
+  "seconds-plain": {
+    "value": 10.3,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "| 18 of 21 | ok 129; missing 5; invalid label 1; unparseable 1 | 10.3 (46.7) |"
+  },
+  "bits": {
+    "value": 5.19,
+    "file": "benchmark/export/record.md",
+    "words": "5.19 bits a weight by llama-quantize's count"
+  },
+  "copies-same": {
+    "value": 60,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "**Label agreement between the two copies: 60 of 124** criteria"
+  },
+  "copies-both": {
+    "value": 124,
+    "file": "docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md",
+    "words": "**Label agreement between the two copies: 60 of 124** criteria"
+  },
+  "patient-fewest": {
+    "value": 3,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "one patient contributes between 3 and 43 of them on the final 959"
+  },
+  "patient-most": {
+    "value": 43,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "one patient contributes between 3 and 43 of them on the final 959"
+  },
+  "alarm": {
+    "value": 5,
+    "file": "docs/planning/07-EVAL-SPEC.md",
+    "words": "95% split three ways, so the three together keep a 5% false-alarm rate"
+  },
+  "findings": {
+    "value": 9,
+    "file": "docs/phases/evidence/phase-2.5/review-resolutions.md",
+    "words": "| 9 | Stale numbers and two unclear points (LOW) |"
+  },
+  "opus-half": {
+    "value": 105,
+    "file": "docs/phases/phase-3-official-runs-IMPLEMENTATION.md",
+    "words": "2 Batches of 105 (D1 (a))"
+  },
+  "limit": {
+    "value": 30,
+    "file": "docs/planning/03-COST-MODEL.md",
+    "words": "§4 (principle 11: $30 hard limit, re-plan at $15 spent)"
+  },
+  "first-stories": {
+    "value": 5.0,
+    "file": "docs/planning/03-COST-MODEL.md",
+    "words": "capped at $5.00"
+  },
+  "first-search": {
+    "value": 6.0,
+    "file": "docs/planning/03-COST-MODEL.md",
+    "words": "$6.00 until 2026-12-28"
+  },
+  "locked-on": {
+    "value": "2026-12-14",
+    "file": "docs/phases/evidence/phase-2.5/tag-record.md",
+    "words": "| Tagger | sjtroxel, 2026-12-14 08:40:52 -0600 |"
   }
 }

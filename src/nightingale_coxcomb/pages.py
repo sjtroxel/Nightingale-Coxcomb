@@ -84,7 +84,12 @@ _LONE_NUMBER = re.compile(r"\W*\d+\W*(?:of\W*\d+\W*)?")
 
 TALLY = "a number beside a label's name"
 # A page of ``dist/``, by its file, and what it alone may say, each with the reason.
-EXCEPTIONS: dict[str, dict[str, str]] = {}
+EXCEPTIONS: dict[str, dict[str, str]] = {
+    "methods/index.html": {
+        "arm": "the page says what the project's files mean by it, and uses it nowhere else",
+        "excluded": "the name of two of NIH's answers, where the script of the commonest ones is given",
+    },
+}
 
 
 @dataclass
